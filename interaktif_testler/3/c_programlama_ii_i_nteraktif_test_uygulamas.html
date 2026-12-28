@@ -1,0 +1,1144 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>C Programlama II – İnteraktif Test Uygulaması</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    html {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    }
+    .option-btn {
+      transition: all 0.18s ease;
+    }
+    .option-btn:hover:not(:disabled) {
+      transform: translateY(-1px);
+    }
+    .fade-in {
+      animation: fadeIn 0.25s ease-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 min-h-screen transition-colors duration-200 flex flex-col">
+
+  <!-- Üst Başlık / Navigasyon Bar -->
+  <header class="sticky top-0 z-30 bg-white/85 dark:bg-slate-900/85 backdrop-blur-md border-b border-slate-200 dark:border-slate-800">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <button id="homeLogoBtn" class="flex items-center gap-2.5 text-left group focus:outline-none">
+        <div class="w-9 h-9 rounded-xl bg-indigo-600 text-white flex items-center justify-center font-extrabold text-sm shadow-sm group-hover:bg-indigo-700 transition">
+          C++
+        </div>
+        <div>
+          <h1 class="text-sm sm:text-base font-bold leading-tight text-slate-900 dark:text-white">C Programlama II</h1>
+          <p class="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400">Tanım Odaklı İnteraktif Test</p>
+        </div>
+      </button>
+
+      <div class="flex items-center gap-2">
+        <button id="backToHomeBtn" class="hidden px-3 py-1.5 text-xs sm:text-sm font-medium rounded-lg border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+          Ana Ekran
+        </button>
+        <button id="themeToggleBtn" aria-label="Tema Değiştir" class="p-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-amber-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition">
+          <!-- Ay ikonu (Aydınlık modda gösterilir) -->
+          <svg id="moonIcon" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z" />
+          </svg>
+          <!-- Güneş ikonu (Karanlık modda gösterilir) -->
+          <svg id="sunIcon" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="5" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 1v2m0 18v2M4.22 4.22l1.42 1.42m12.72 12.72l1.42 1.42M1 12h2m18 0h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Ana İçerik Alanı -->
+  <main class="flex-1 w-full max-w-5xl mx-auto px-4 sm:px-6 py-6 sm:py-10">
+
+    <!-- 1. BAŞLANGIÇ EKRANI -->
+    <section id="startScreen" class="fade-in max-w-2xl mx-auto">
+      <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-sm p-6 sm:p-8">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 text-xs font-semibold mb-4">
+          <span>📚</span> 50 Soru • Anında Geri Bildirim • Seviye Analizi
+        </div>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight mb-2">
+          Sınava Hazır mısın?
+        </h2>
+        <p class="text-sm sm:text-base text-slate-600 dark:text-slate-400 mb-6 leading-relaxed">
+          C Programlama II ders notlarından hazırlanmış tanım odaklı test uygulamasıyla döngüler, <code class="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-xs font-mono">switch-case</code>, sınıflar/nesneler ve diziler konularındaki bilgini ölç.
+        </p>
+
+        <!-- Kategori Seçimi -->
+        <div class="mb-6">
+          <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-3">
+            Test Kapsamı Seçin
+          </label>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3" id="categoryGrid">
+            <button data-cat="all" class="cat-btn text-left p-4 rounded-xl border-2 border-indigo-600 bg-indigo-50/70 dark:bg-indigo-950/40 dark:border-indigo-500 transition">
+              <div class="flex items-center justify-between mb-1">
+                <span class="font-bold text-slate-900 dark:text-white">Tüm Sorular</span>
+                <span class="text-xs font-semibold px-2 py-0.5 rounded-full bg-indigo-600 text-white">50</span>
+              </div>
+              <p class="text-xs text-slate-600 dark:text-slate-400">Kolay, orta ve zor tüm sorular</p>
+            </button>
+
+            <button data-cat="easy" class="cat-btn text-left p-4 rounded-xl border-2 border-slate-200 dark:border-slate-800 hover:border-emerald-400 dark:hover:border-emerald-500 transition">
+              <div class="flex items-center justify-between mb-1">
+                <span class="font-bold text-slate-900 dark:text-white">Kolay Seviye</span>
+                <span class="text-xs font-semibold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 dark:bg-emerald-900/60 dark:text-emerald-300">1-20</span>
+              </div>
+              <p class="text-xs text-slate-600 dark:text-slate-400">Temel tanımlar ve kavramlar</p>
+            </button>
+
+            <button data-cat="medium" class="cat-btn text-left p-4 rounded-xl border-2 border-slate-200 dark:border-slate-800 hover:border-amber-400 dark:hover:border-amber-500 transition">
+              <div class="flex items-center justify-between mb-1">
+                <span class="font-bold text-slate-900 dark:text-white">Orta Seviye</span>
+                <span class="text-xs font-semibold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 dark:bg-amber-900/60 dark:text-amber-300">21-35</span>
+              </div>
+              <p class="text-xs text-slate-600 dark:text-slate-400">Yapı kuralları ve özellikler</p>
+            </button>
+
+            <button data-cat="hard" class="cat-btn text-left p-4 rounded-xl border-2 border-slate-200 dark:border-slate-800 hover:border-rose-400 dark:hover:border-rose-500 transition">
+              <div class="flex items-center justify-between mb-1">
+                <span class="font-bold text-slate-900 dark:text-white">Zor Seviye</span>
+                <span class="text-xs font-semibold px-2 py-0.5 rounded-full bg-rose-100 text-rose-800 dark:bg-rose-900/60 dark:text-rose-300">36-50</span>
+              </div>
+              <p class="text-xs text-slate-600 dark:text-slate-400">Detaylı kurallar ve kapsam</p>
+            </button>
+          </div>
+        </div>
+
+        <!-- Karıştır Seçeneği -->
+        <label class="flex items-center justify-between p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/70 cursor-pointer mb-6">
+          <div>
+            <div class="text-sm font-semibold text-slate-900 dark:text-white">Soruları Karıştır (Shuffle)</div>
+            <div class="text-xs text-slate-500 dark:text-slate-400">Seçilen kapsamdaki sorular rastgele sırayla gelsin</div>
+          </div>
+          <div class="relative inline-flex items-center">
+            <input id="shuffleToggle" type="checkbox" class="sr-only peer" />
+            <div class="w-11 h-6 bg-slate-300 dark:bg-slate-700 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-indigo-600"></div>
+          </div>
+        </label>
+
+        <!-- Başlat Butonu -->
+        <button id="startQuizBtn" class="w-full py-3.5 px-6 rounded-xl bg-indigo-600 hover:bg-indigo-700 active:scale-[0.99] text-white font-bold text-base shadow-md shadow-indigo-500/20 transition flex items-center justify-center gap-2">
+          <span>Testi Başlat</span>
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+          </svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- 2. TEST EKRANI -->
+    <section id="quizScreen" class="hidden fade-in">
+      <!-- Üst İlerleme ve Sayaçlar -->
+      <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 sm:p-5 mb-5 shadow-sm">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
+          <div class="flex items-center gap-2.5">
+            <span id="questionCounter" class="text-sm font-bold text-slate-900 dark:text-white">Soru 1 / 50</span>
+            <span id="difficultyBadge" class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 dark:bg-emerald-900/60 dark:text-emerald-300">Kolay</span>
+          </div>
+          <div class="flex items-center gap-2 text-xs font-semibold">
+            <span class="px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300 border border-emerald-200/70 dark:border-emerald-800/60">
+              Doğru: <span id="correctCount">0</span>
+            </span>
+            <span class="px-2.5 py-1 rounded-lg bg-rose-50 text-rose-700 dark:bg-rose-950/60 dark:text-rose-300 border border-rose-200/70 dark:border-rose-800/60">
+              Yanlış: <span id="wrongCount">0</span>
+            </span>
+            <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300 border border-slate-200 dark:border-slate-700">
+              Boş: <span id="emptyCount">50</span>
+            </span>
+          </div>
+        </div>
+        <div class="w-full h-2.5 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+          <div id="progressBar" class="h-full bg-indigo-600 rounded-full transition-all duration-300" style="width: 2%"></div>
+        </div>
+      </div>
+
+      <!-- Grid: Sol Soru Kartı + Sağ Navigasyon Paleti -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+        <!-- Soru Kartı -->
+        <div class="lg:col-span-8 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 sm:p-7 shadow-sm">
+          <div class="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400 mb-3">
+            <span id="originalIdLabel" class="font-medium">Soru #1</span>
+            <span id="answeredStatus" class="font-medium">Henüz yanıtlanmadı</span>
+          </div>
+
+          <h2 id="questionText" class="text-lg sm:text-xl font-bold text-slate-900 dark:text-white leading-snug mb-6">
+            Soru metni yükleniyor...
+          </h2>
+
+          <div id="optionsContainer" class="space-y-3">
+            <!-- Seçenekler JS ile doldurulacak -->
+          </div>
+
+          <!-- Anında Geri Bildirim Mesajı -->
+          <div id="feedbackBox" class="hidden mt-5 p-3.5 rounded-xl text-sm font-medium border"></div>
+
+          <!-- Alt Kontrol Butonları -->
+          <div class="mt-7 pt-5 border-t border-slate-100 dark:border-slate-800 flex flex-wrap items-center justify-between gap-3">
+            <button id="prevBtn" class="px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 font-semibold text-sm hover:bg-slate-100 dark:hover:bg-slate-800 disabled:opacity-40 disabled:cursor-not-allowed transition flex items-center gap-1.5">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+              </svg>
+              Önceki
+            </button>
+
+            <div class="flex items-center gap-2.5">
+              <button id="finishBtn" class="px-4 py-2.5 rounded-xl border border-indigo-200 dark:border-indigo-800 bg-indigo-50 dark:bg-indigo-950/50 text-indigo-700 dark:text-indigo-300 font-semibold text-sm hover:bg-indigo-100 dark:hover:bg-indigo-900/60 transition">
+                Testi Bitir
+              </button>
+              <button id="nextBtn" class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-sm transition flex items-center gap-1.5">
+                Sonraki
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Soru Numarası Gezgini (Navigasyon Paleti) -->
+        <aside class="lg:col-span-4 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 sm:p-5 shadow-sm">
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="text-sm font-bold text-slate-900 dark:text-white">Soru Gezgini</h3>
+            <span class="text-[11px] text-slate-500 dark:text-slate-400">Hızlı geçiş</span>
+          </div>
+          <div id="paletteGrid" class="grid grid-cols-5 sm:grid-cols-10 lg:grid-cols-5 gap-2 max-h-72 overflow-y-auto pr-1">
+            <!-- Numara butonları JS ile eklenecek -->
+          </div>
+          <div class="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800 flex flex-wrap gap-x-4 gap-y-2 text-[11px] text-slate-500 dark:text-slate-400">
+            <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-emerald-500"></span> Doğru</span>
+            <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-rose-500"></span> Yanlış</span>
+            <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-slate-200 dark:bg-slate-700"></span> Boş</span>
+            <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm ring-2 ring-indigo-600"></span> Aktif</span>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 3. SONUÇ EKRANI -->
+    <section id="resultScreen" class="hidden fade-in max-w-3xl mx-auto">
+      <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 sm:p-8 shadow-sm">
+        <div class="text-center mb-8">
+          <div id="resultEmoji" class="text-4xl mb-2">🎉</div>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white mb-1">Test Tamamlandı!</h2>
+          <p id="resultSubtitle" class="text-sm text-slate-500 dark:text-slate-400">Performans özetin aşağıda yer alıyor.</p>
+        </div>
+
+        <!-- Özet Kartları -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-7">
+          <div class="p-4 rounded-xl bg-indigo-50 dark:bg-indigo-950/40 border border-indigo-100 dark:border-indigo-900/60 text-center">
+            <div class="text-xs font-semibold text-indigo-600 dark:text-indigo-400 mb-1">Başarı</div>
+            <div id="resPercent" class="text-2xl font-extrabold text-indigo-700 dark:text-indigo-300">0%</div>
+          </div>
+          <div class="p-4 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-100 dark:border-emerald-900/60 text-center">
+            <div class="text-xs font-semibold text-emerald-600 dark:text-emerald-400 mb-1">Doğru</div>
+            <div id="resCorrect" class="text-2xl font-extrabold text-emerald-700 dark:text-emerald-300">0</div>
+          </div>
+          <div class="p-4 rounded-xl bg-rose-50 dark:bg-rose-950/40 border border-rose-100 dark:border-rose-900/60 text-center">
+            <div class="text-xs font-semibold text-rose-600 dark:text-rose-400 mb-1">Yanlış</div>
+            <div id="resWrong" class="text-2xl font-extrabold text-rose-700 dark:text-rose-300">0</div>
+          </div>
+          <div class="p-4 rounded-xl bg-slate-100 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 text-center">
+            <div class="text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1">Boş</div>
+            <div id="resEmpty" class="text-2xl font-extrabold text-slate-700 dark:text-slate-200">0</div>
+          </div>
+        </div>
+
+        <!-- Puan -->
+        <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700/70 flex items-center justify-between mb-7">
+          <span class="text-sm font-semibold text-slate-700 dark:text-slate-300">Toplam Puan (100 üzerinden)</span>
+          <span id="resScore" class="text-xl font-extrabold text-slate-900 dark:text-white">0 / 100</span>
+        </div>
+
+        <!-- Seviye Bazlı Analiz -->
+        <div class="mb-8">
+          <h3 class="text-sm font-bold text-slate-900 dark:text-white uppercase tracking-wider mb-3">Seviye Bazlı Analiz</h3>
+          <div id="levelAnalysisContainer" class="space-y-3">
+            <!-- JS ile doldurulacak -->
+          </div>
+        </div>
+
+        <!-- Aksiyon Butonları -->
+        <div class="flex flex-col sm:flex-row gap-3">
+          <button id="retryWrongBtn" class="flex-1 py-3 px-5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-sm transition disabled:opacity-40 disabled:cursor-not-allowed">
+            Yanlışları Tekrar Çöz
+          </button>
+          <button id="restartAllBtn" class="flex-1 py-3 px-5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm transition">
+            Tümünü Yeniden Başlat
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="py-4 text-center text-xs text-slate-400 dark:text-slate-600">
+    C Programlama II • Tanım Odaklı 50 Soruluk İnteraktif Test Uygulaması
+  </footer>
+
+  <script>
+    // 50 Sorunun TAMAMI (Birebir eksiksiz)
+    const ALL_QUESTIONS = [
+      // Kolay Seviye (1-20)
+      {
+        id: 1,
+        level: 'easy',
+        question: 'Programın belirli bölümlerinin defalarca işlem görmesinin gerektiği durumlarda kullanılan yapıya ne ad verilir?',
+        options: { A: 'Dizi', B: 'Döngü', C: 'Sınıf', D: 'İşaretçi' },
+        answer: 'B'
+      },
+      {
+        id: 2,
+        level: 'easy',
+        question: 'Ders notlarına göre döngü işlemleri temel olarak kaç şekilde gerçekleşebilmektedir?',
+        options: { A: '2', B: '3', C: '4', D: '5' },
+        answer: 'B'
+      },
+      {
+        id: 3,
+        level: 'easy',
+        question: 'Aşağıdakilerden hangisi temel döngü türlerinden biri değildir?',
+        options: { A: 'for döngüsü', B: 'while döngüsü', C: 'do-while döngüsü', D: 'switch-case döngüsü' },
+        answer: 'D'
+      },
+      {
+        id: 4,
+        level: 'easy',
+        question: 'Bir ya da daha fazla deyimin belirli bir koşul gerçekleşene dek tekrarlanması için kullanılan döngü hangisidir?',
+        options: { A: 'for', B: 'goto', C: 'return', D: 'sizeof' },
+        answer: 'A'
+      },
+      {
+        id: 5,
+        level: 'easy',
+        question: 'for döngüsünün genel tanımlama sırası aşağıdakilerden hangisinde doğru verilmiştir?',
+        options: { A: '(koşul; sayaç; artış)', B: '(artış; koşul; sayaç)', C: '(sayaç; koşul; artış)', D: '(sayaç; artış; koşul)' },
+        answer: 'C'
+      },
+      {
+        id: 6,
+        level: 'easy',
+        question: 'Koşulun döngü başında denetlendiği koşullu döngü türü hangisidir?',
+        options: { A: 'do-while', B: 'while', C: 'for', D: 'switch' },
+        answer: 'B'
+      },
+      {
+        id: 7,
+        level: 'easy',
+        question: 'Koşulun döngü sonunda denetlendiği koşullu döngü türü hangisidir?',
+        options: { A: 'while', B: 'do-while', C: 'if-else', D: 'break' },
+        answer: 'B'
+      },
+      {
+        id: 8,
+        level: 'easy',
+        question: 'Döngü işleminin tamamlanmadan sona erdirilmesi için kullanılan deyim hangisidir?',
+        options: { A: 'continue', B: 'break', C: 'default', D: 'void' },
+        answer: 'B'
+      },
+      {
+        id: 9,
+        level: 'easy',
+        question: 'Bir döngüyü terk etmeden yalnızca o adımı atlayıp sonraki adıma geçmek için hangi deyim kullanılır?',
+        options: { A: 'break', B: 'continue', C: 'return', D: 'case' },
+        answer: 'B'
+      },
+      {
+        id: 10,
+        level: 'easy',
+        question: 'Bir değişkenin değerini belirli sabitlerle karşılaştırarak farklı işlemler yapmak için if yerine kullanılabilen yapı hangisidir?',
+        options: { A: 'switch', B: 'class', C: 'array', D: 'struct' },
+        answer: 'A'
+      },
+      {
+        id: 11,
+        level: 'easy',
+        question: 'switch yapısında hiçbir case sabiti eşleşmediğinde çalışan blok hangisidir?',
+        options: { A: 'else', B: 'break', C: 'default', D: 'private' },
+        answer: 'C'
+      },
+      {
+        id: 12,
+        level: 'easy',
+        question: 'switch yapısında case bloklarından sonra hangi noktalama işareti kullanılır?',
+        options: { A: 'Noktalı virgül (;)', B: 'İki nokta üst üste (:)', C: 'Virgül (,)', D: 'Nokta (.)' },
+        answer: 'B'
+      },
+      {
+        id: 13,
+        level: 'easy',
+        question: 'C++ dilinde nesneye yönelik programlamayı destekleyen, değişkenleri ve fonksiyonları tek çatı altında toplayan şablon yapıya ne denir?',
+        options: { A: 'Dizi', B: 'Sınıf (class)', C: 'Sabit', D: 'İndeks' },
+        answer: 'B'
+      },
+      {
+        id: 14,
+        level: 'easy',
+        question: 'Bazı özellikleri ve davranışları olan, tanımlanabilen varlığa ne ad verilir?',
+        options: { A: 'Nesne (obje)', B: 'Sayaç', C: 'Matris', D: 'Parametre' },
+        answer: 'A'
+      },
+      {
+        id: 15,
+        level: 'easy',
+        question: 'Sınıf dışından ve her yerden erişilebilen özellik ve üyelere hangi erişim belirteci karşılık gelir?',
+        options: { A: 'private', B: 'protected', C: 'public', D: 'static' },
+        answer: 'C'
+      },
+      {
+        id: 16,
+        level: 'easy',
+        question: 'Sadece sınıfın kendi içinden erişilebilen değer ve üyelere hangi erişim belirteci karşılık gelir?',
+        options: { A: 'public', B: 'private', C: 'friend', D: 'extern' },
+        answer: 'B'
+      },
+      {
+        id: 17,
+        level: 'easy',
+        question: 'C++ dilinde "boş" veya "hükümsüz" anlamına gelen ve fonksiyonun değer döndürmeyeceğini belirten anahtar kelime hangisidir?',
+        options: { A: 'null', B: 'empty', C: 'void', D: 'none' },
+        answer: 'C'
+      },
+      {
+        id: 18,
+        level: 'easy',
+        question: 'Verileri bellekte saklayan ve gerektiğinde program içinde kullanılan veri yapılarına ne ad verilir?',
+        options: { A: 'Diziler', B: 'Operatörler', C: 'Deyimler', D: 'Etiketler' },
+        answer: 'A'
+      },
+      {
+        id: 19,
+        level: 'easy',
+        question: 'Dizilerde her bir elemana sırasıyla verilen numaraya ne denir?',
+        options: { A: 'Boyut', B: 'İndeks', C: 'Sabit', D: 'Blok' },
+        answer: 'B'
+      },
+      {
+        id: 20,
+        level: 'easy',
+        question: 'Notlara göre dizilerde indeksler kaçtan başlayarak oluşturulur?',
+        options: { A: '1', B: '-1', C: '0', D: 'Boyut değerinden' },
+        answer: 'C'
+      },
+
+      // Orta Seviye (21-35)
+      {
+        id: 21,
+        level: 'medium',
+        question: 'for döngüsünde koşulun doğruluk değeri yanlış olduğunda ne gerçekleşir?',
+        options: { A: 'Döngü sonsuza girer', B: 'Döngü terk edilir', C: 'Sayaç sıfırlanır', D: 'Program derleme hatası verir' },
+        answer: 'B'
+      },
+      {
+        id: 22,
+        level: 'medium',
+        question: 'Notlardaki açıklamaya göre for döngüsündeki süslü parantezler { } eski dillerdeki hangi mantığa denk gelir?',
+        options: { A: 'dim', B: 'next', C: 'step', D: 'exit' },
+        answer: 'B'
+      },
+      {
+        id: 23,
+        level: 'medium',
+        question: 'do-while döngüsünün temel ayırt edici özelliği nedir?',
+        options: {
+          A: 'Koşul yanlışsa hiç çalışmaması',
+          B: 'Sadece sayısal sayaçla çalışması',
+          C: 'Koşul ne olursa olsun döngü bloğunun en az bir kez çalışması',
+          D: 'İçinde break kullanılamaması'
+        },
+        answer: 'C'
+      },
+      {
+        id: 24,
+        level: 'medium',
+        question: 'switch bloğundaki break deyiminin temel işlevi nedir?',
+        options: {
+          A: 'Programı tamamen kapatmak',
+          B: 'İlgili case bloğundan çıkış sağlamak',
+          C: 'default bloğunu zorla çalıştırmak',
+          D: 'Değişkeni sıfırlamak'
+        },
+        answer: 'B'
+      },
+      {
+        id: 25,
+        level: 'medium',
+        question: 'Sınıf ve nesne benzetmesinde "kumanda" örneğine göre aşağıdakilerden hangisi nesnenin özelliğidir?',
+        options: {
+          A: 'Açma/kapama işlevi',
+          B: 'Rengi, tuşları ve markası',
+          C: 'Fabrika görevi görmesi',
+          D: 'Geriye değer döndürmemesi'
+        },
+        answer: 'B'
+      },
+      {
+        id: 26,
+        level: 'medium',
+        question: 'Notlardaki fabrika benzetmesine göre sınıfların (class) temel rolü nedir?',
+        options: {
+          A: 'Yalnızca sabit değer saklamak',
+          B: 'Farklı çeşitlerde nesnelerin üretilebileceği şablon/fabrika görevi görmek',
+          C: 'Döngü koşullarını denetlemek',
+          D: 'Bellek adreslerini silmek'
+        },
+        answer: 'B'
+      },
+      {
+        id: 27,
+        level: 'medium',
+        question: 'Sınıf içinden ve yalnızca o sınıftan türetilen alt sınıflardan erişilebilen erişim belirteci hangisidir?',
+        options: { A: 'public', B: 'private', C: 'protected', D: 'const' },
+        answer: 'C'
+      },
+      {
+        id: 28,
+        level: 'medium',
+        question: 'Sınıftan bir nesne üretildiğinde otomatik olarak çalışan, sınıf ile aynı adı taşıyan özel fonksiyona ne ad verilir?',
+        options: { A: 'Yıkıcı fonksiyon', B: 'Yapıcı fonksiyon (constructor)', C: 'Getter fonksiyonu', D: 'Ana fonksiyon' },
+        answer: 'B'
+      },
+      {
+        id: 29,
+        level: 'medium',
+        question: 'private tanımlanan verilere dışarıdan güvenli erişmek ve bunları kontrol altında değiştirmek için hangi fonksiyonlar kullanılır?',
+        options: { A: 'init ve clear', B: 'open ve close', C: 'Getter ve Setter', D: 'push ve pop' },
+        answer: 'C'
+      },
+      {
+        id: 30,
+        level: 'medium',
+        question: 'Bir boyutlu dizilerin genel tanımlama biçimi aşağıdakilerden hangisidir?',
+        options: { A: '[boyut] dizi_adı tür', B: 'tür dizi_adı[boyut]', C: 'dizi_adı(boyut) : tür', D: 'array<tür> dizi_adı' },
+        answer: 'B'
+      },
+      {
+        id: 31,
+        level: 'medium',
+        question: "İndekslerin 0'dan başlaması kuralına göre bir dizinin 2. elemanının indeksi kaçtır?",
+        options: { A: '0', B: '1', C: '2', D: '3' },
+        answer: 'B'
+      },
+      {
+        id: 32,
+        level: 'medium',
+        question: 'İki boyutlu dizilerde birinci ve ikinci indeks sırasıyla neyi gösterir?',
+        options: { A: 'Sütun – Satır', B: 'Satır – Sütun', C: 'Derinlik – Genişlik', D: 'Boyut – Tip' },
+        answer: 'B'
+      },
+      {
+        id: 33,
+        level: 'medium',
+        question: 'İki boyutlu dizilerin genel yazılımı aşağıdakilerden hangisidir?',
+        options: { A: 'tür dizi_adı(boyut1, boyut2)', B: 'tür dizi_adı[boyut1][boyut2]', C: 'tür [boyut1][boyut2] dizi_adı', D: 'dizi_adı[boyut1, boyut2]' },
+        answer: 'B'
+      },
+      {
+        id: 34,
+        level: 'medium',
+        question: 'int yeni[5][2]; tanımındaki boyutların anlamı nedir?',
+        options: { A: '2 satır, 5 sütun', B: '5 satır, 2 sütun', C: '5 blok, 2 eleman', D: '10 farklı veri tipi' },
+        answer: 'B'
+      },
+      {
+        id: 35,
+        level: 'medium',
+        question: "Notlara göre int say[12]; dizisinde döngü ile 1'den 13'e kadar erişmeye çalışmak hangi hataya yol açar?",
+        options: { A: 'Sözdizimi (syntax) hatası', B: 'overflow error (veri taşma hatası)', C: 'Tür uyuşmazlığı', D: 'Sonsuz özyineleme' },
+        answer: 'B'
+      },
+
+      // Zor Seviye (36-50)
+      {
+        id: 36,
+        level: 'hard',
+        question: 'for döngüsü kurallarına göre döngü değişkeni (sayacı) hakkında aşağıdakilerden hangisi doğrudur?',
+        options: {
+          A: 'Metinsel (string) olabilir',
+          B: 'Sayısal bir değişken olmalıdır',
+          C: 'Yalnızca bool tipinde olmalıdır',
+          D: 'Döngü dışında tanımlanamaz'
+        },
+        answer: 'B'
+      },
+      {
+        id: 37,
+        level: 'hard',
+        question: 'for döngüsünde yönlendirme (gönderme) kuralı aşağıdakilerden hangisinde doğru ifade edilmiştir?',
+        options: {
+          A: 'Dışarıdan içeriye doğrudan yönlendirme yapılabilir',
+          B: 'Dışarıdan içeriye doğrudan yönlendirme yapılamaz; içeriden dışarıya çıkılabilir veya yönlendirme yapılabilir',
+          C: 'Ne içeriye ne dışarıya yönlendirme yapılabilir',
+          D: 'Yalnızca iç içe döngüler arasında çapraz geçiş yapılabilir'
+        },
+        answer: 'B'
+      },
+      {
+        id: 38,
+        level: 'hard',
+        question: 'İç içe for döngülerinin yerleşim kuralı notlarda nasıl belirtilmiştir?',
+        options: {
+          A: 'Birbirini kesebilirler',
+          B: 'En fazla iki katman olabilir',
+          C: 'Birbirini kesmezler; biri diğerinin tamamen içinde yer alır',
+          D: 'Dış döngü iç döngüden küçük olmalıdır'
+        },
+        answer: 'C'
+      },
+      {
+        id: 39,
+        level: 'hard',
+        question: 'for döngüsü sona erdiğinde program akışı nereden devam eder?',
+        options: {
+          A: 'Döngünün ilk satırından',
+          B: 'Döngü bloğundan sonraki ilk satırdan',
+          C: 'main fonksiyonunun başından',
+          D: 'Koşulun kontrol edildiği satırdan'
+        },
+        answer: 'B'
+      },
+      {
+        id: 40,
+        level: 'hard',
+        question: 'while döngüsünde koşulun kontrolü ile deyimlerin çalışması arasındaki ilişki nedir?',
+        options: {
+          A: 'Koşul yanlışsa döngü bir kez çalışır',
+          B: 'Döngü başlangıcında koşul sağlanıyorsa çalışır; yanlış olduğu anda terk edilir',
+          C: 'Koşul yalnızca ilk adımda kontrol edilir',
+          D: 'Koşul doğruysa döngü atlanır'
+        },
+        answer: 'B'
+      },
+      {
+        id: 41,
+        level: 'hard',
+        question: 'do-while döngüsünde koşulun denetlenme zamanı ve akışı nasıl tanımlanmıştır?',
+        options: {
+          A: 'Başta denetlenir, doğruysa sonunda tekrar kontrol edilir',
+          B: 'Önce deyimler en az bir kez çalışır, sonda while ile denetlenir; doğruysa sürer, yanlışsa biter',
+          C: 'Sadece sayaç sıfırsa denetlenir',
+          D: 'Denetim yapılmadan 100 kez tekrarlanır'
+        },
+        answer: 'B'
+      },
+      {
+        id: 42,
+        level: 'hard',
+        question: 'break deyimi döngü içinde çalıştığında ne olur?',
+        options: {
+          A: 'Sadece o satır atlanır, döngü devam eder',
+          B: 'Döngü sonuna kadar olan tüm deyimler atlanır ve döngü terk edilip sonraki adımdan devam edilir',
+          C: 'Döngü sayacı başa sarılır',
+          D: 'Sadece içteki if bloğundan çıkılır'
+        },
+        answer: 'B'
+      },
+      {
+        id: 43,
+        level: 'hard',
+        question: 'continue deyimi ile ilgili aşağıdaki ifadelerden hangisi doğrudur?',
+        options: {
+          A: 'Döngünün çalışmasını tamamen sona erdirir',
+          B: 'Döngüyü terk etmeden yalnızca bir sonraki döngü adımına geçilmesini sağlar',
+          C: 'switch bloğunu sonlandırır',
+          D: 'Bellekteki diziyi temizler'
+        },
+        answer: 'B'
+      },
+      {
+        id: 44,
+        level: 'hard',
+        question: 'switch yapısında değişkenin değeri hiçbir case sabitine eşit değilse ne olur?',
+        options: {
+          A: 'İlk case bloğu çalışır',
+          B: 'Son case bloğu çalışır',
+          C: 'default başlıklı bloktaki deyimler çalışır',
+          D: 'Hiçbir blok çalışmaz ve program sonlanır'
+        },
+        answer: 'C'
+      },
+      {
+        id: 45,
+        level: 'hard',
+        question: 'Sınıflarda "sınıf adının ne anlama geldiği" ifadesi notlarda neyi kapsar?',
+        options: {
+          A: 'Sadece derleyicinin ayırdığı bayt sayısını',
+          B: 'Sınıftaki bir nesnenin ne içereceği ve üzerinde hangi işlemlerin gerçekleştirilebileceğinin tanımlanmasını',
+          C: 'Yalnızca main fonksiyonunun dönüş tipini',
+          D: 'Dizi boyutunun sabitlenmesini'
+        },
+        answer: 'B'
+      },
+      {
+        id: 46,
+        level: 'hard',
+        question: 'Setter fonksiyonunun notlarda vurgulanan temel görevi nedir?',
+        options: {
+          A: 'private veriyi kopyalamadan silmek',
+          B: 'Veriyi kontrol ederek kaydetmek',
+          C: 'Nesneyi bellekten düşürmek',
+          D: 'public üyeleri gizlemek'
+        },
+        answer: 'B'
+      },
+      {
+        id: 47,
+        level: 'hard',
+        question: 'Getter fonksiyonunun notlarda vurgulanan temel görevi nedir?',
+        options: {
+          A: 'private veriyi dışarıya güvenli bir şekilde ulaştırmak',
+          B: 'Yapıcı fonksiyonu yeniden çağırmak',
+          C: 'Dizi indeksini sıfırlamak',
+          D: 'Döngü koşulunu değiştirmek'
+        },
+        answer: 'A'
+      },
+      {
+        id: 48,
+        level: 'hard',
+        question: 'Kapsülleme (encapsulation) kapsamında private üyelerin doğrudan erişime kapatılmasının notlardaki gerekçesi nedir?',
+        options: {
+          A: 'Kod satır sayısını azaltmak',
+          B: 'Verilere doğrudan ulaşılmayıp kontrol altında tutulmasını sağlamak',
+          C: 'Tür dönüşümlerini iptal etmek',
+          D: 'Sadece C diliyle uyumluluk sağlamak'
+        },
+        answer: 'B'
+      },
+      {
+        id: 49,
+        level: 'hard',
+        question: 'Dizilere başlangıç değeri atama konusunda notlarda belirtilen durum aşağıdakilerden hangisidir?',
+        options: {
+          A: 'Diziler yalnızca çalışma zamanında kullanıcıdan alınarak doldurulabilir',
+          B: 'Değerler çoğunlukla hesaplamalarla elde edilir; istenirse doğrudan atama ile başlangıç değeri verilebilir',
+          C: "Başlangıç değeri atanan dizilerin boyutu değiştirilemez ama indeksi 1'den başlar",
+          D: 'Yalnızca iki boyutlu dizilere başlangıç değeri atanabilir'
+        },
+        answer: 'B'
+      },
+      {
+        id: 50,
+        level: 'hard',
+        question: 'İki boyutlu bir dizinin "tablo veya matris" olarak düşünülmesinin notlardaki sonucu nedir?',
+        options: {
+          A: 'Tek bir indekste tüm satır ve sütunların toplanması',
+          B: 'İki farklı indeksin kullanılması ve bunların satır ile sütun elemanlarını göstermesi',
+          C: 'Elemanların yalnızca karakter tipinde saklanması',
+          D: 'switch yapısı olmadan okunamaması'
+        },
+        answer: 'B'
+      }
+    ];
+
+    // Uygulama Durumu (State)
+    let selectedCategory = 'all';
+    let quizQuestions = [];
+    let currentIndex = 0;
+    let userAnswers = {}; // { [questionId]: 'A' | 'B' | 'C' | 'D' }
+
+    // DOM Referansları
+    const startScreen = document.getElementById('startScreen');
+    const quizScreen = document.getElementById('quizScreen');
+    const resultScreen = document.getElementById('resultScreen');
+    const backToHomeBtn = document.getElementById('backToHomeBtn');
+    const homeLogoBtn = document.getElementById('homeLogoBtn');
+
+    const themeToggleBtn = document.getElementById('themeToggleBtn');
+    const sunIcon = document.getElementById('sunIcon');
+    const moonIcon = document.getElementById('moonIcon');
+
+    const catButtons = document.querySelectorAll('.cat-btn');
+    const shuffleToggle = document.getElementById('shuffleToggle');
+    const startQuizBtn = document.getElementById('startQuizBtn');
+
+    const questionCounter = document.getElementById('questionCounter');
+    const difficultyBadge = document.getElementById('difficultyBadge');
+    const correctCountEl = document.getElementById('correctCount');
+    const wrongCountEl = document.getElementById('wrongCount');
+    const emptyCountEl = document.getElementById('emptyCount');
+    const progressBar = document.getElementById('progressBar');
+
+    const originalIdLabel = document.getElementById('originalIdLabel');
+    const answeredStatus = document.getElementById('answeredStatus');
+    const questionText = document.getElementById('questionText');
+    const optionsContainer = document.getElementById('optionsContainer');
+    const feedbackBox = document.getElementById('feedbackBox');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    const finishBtn = document.getElementById('finishBtn');
+    const paletteGrid = document.getElementById('paletteGrid');
+
+    const retryWrongBtn = document.getElementById('retryWrongBtn');
+    const restartAllBtn = document.getElementById('restartAllBtn');
+
+    // Tema Yönetimi
+    function initTheme() {
+      const saved = localStorage.getItem('cpp2-theme');
+      const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      const isDark = saved ? saved === 'dark' : prefersDark;
+      applyTheme(isDark);
+    }
+
+    function applyTheme(isDark) {
+      if (isDark) {
+        document.documentElement.classList.add('dark');
+        sunIcon.classList.remove('hidden');
+        moonIcon.classList.add('hidden');
+      } else {
+        document.documentElement.classList.remove('dark');
+        sunIcon.classList.add('hidden');
+        moonIcon.classList.remove('hidden');
+      }
+      localStorage.setItem('cpp2-theme', isDark ? 'dark' : 'light');
+    }
+
+    themeToggleBtn.addEventListener('click', () => {
+      applyTheme(!document.documentElement.classList.contains('dark'));
+    });
+
+    // Kategori Seçimi UI
+    catButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        selectedCategory = btn.dataset.cat;
+        catButtons.forEach(b => {
+          b.classList.remove('border-indigo-600', 'bg-indigo-50/70', 'dark:bg-indigo-950/40', 'dark:border-indigo-500');
+          b.classList.add('border-slate-200', 'dark:border-slate-800');
+        });
+        btn.classList.remove('border-slate-200', 'dark:border-slate-800');
+        btn.classList.add('border-indigo-600', 'bg-indigo-50/70', 'dark:bg-indigo-950/40', 'dark:border-indigo-500');
+      });
+    });
+
+    // Karıştırma (Fisher-Yates)
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    // Ekran Geçişleri
+    function showScreen(screen) {
+      startScreen.classList.add('hidden');
+      quizScreen.classList.add('hidden');
+      resultScreen.classList.add('hidden');
+      screen.classList.remove('hidden');
+
+      if (screen === startScreen) {
+        backToHomeBtn.classList.add('hidden');
+      } else {
+        backToHomeBtn.classList.remove('hidden');
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Test Başlat
+    function startQuiz(customList = null) {
+      if (customList) {
+        quizQuestions = [...customList];
+      } else {
+        let filtered = selectedCategory === 'all'
+          ? [...ALL_QUESTIONS]
+          : ALL_QUESTIONS.filter(q => q.level === selectedCategory);
+        if (shuffleToggle.checked) {
+          filtered = shuffleArray(filtered);
+        }
+        quizQuestions = filtered;
+      }
+      currentIndex = 0;
+      userAnswers = {};
+      showScreen(quizScreen);
+      renderQuestion();
+      renderPalette();
+      updateStats();
+    }
+
+    function getLevelMeta(level) {
+      if (level === 'easy') {
+        return { label: 'Kolay', classes: 'bg-emerald-100 text-emerald-800 dark:bg-emerald-900/60 dark:text-emerald-300' };
+      }
+      if (level === 'medium') {
+        return { label: 'Orta', classes: 'bg-amber-100 text-amber-800 dark:bg-amber-900/60 dark:text-amber-300' };
+      }
+      return { label: 'Zor', classes: 'bg-rose-100 text-rose-800 dark:bg-rose-900/60 dark:text-rose-300' };
+    }
+
+    // İstatistikleri Güncelle
+    function updateStats() {
+      let correct = 0;
+      let wrong = 0;
+      quizQuestions.forEach(q => {
+        const chosen = userAnswers[q.id];
+        if (!chosen) return;
+        if (chosen === q.answer) correct++;
+        else wrong++;
+      });
+      const empty = quizQuestions.length - correct - wrong;
+      correctCountEl.textContent = correct;
+      wrongCountEl.textContent = wrong;
+      emptyCountEl.textContent = empty;
+
+      const progressPct = ((currentIndex + 1) / quizQuestions.length) * 100;
+      progressBar.style.width = `${progressPct}%`;
+    }
+
+    // Soru Render
+    function renderQuestion() {
+      const q = quizQuestions[currentIndex];
+      const chosen = userAnswers[q.id];
+      const meta = getLevelMeta(q.level);
+
+      questionCounter.textContent = `Soru ${currentIndex + 1} / ${quizQuestions.length}`;
+      difficultyBadge.textContent = meta.label;
+      difficultyBadge.className = `text-xs font-semibold px-2.5 py-0.5 rounded-full ${meta.classes}`;
+
+      originalIdLabel.textContent = `Not Soru No: #${q.id}`;
+      questionText.textContent = q.question;
+
+      if (chosen) {
+        answeredStatus.textContent = chosen === q.answer ? 'Doğru yanıtlandı' : 'Yanlış yanıtlandı';
+        answeredStatus.className = chosen === q.answer
+          ? 'font-semibold text-emerald-600 dark:text-emerald-400'
+          : 'font-semibold text-rose-600 dark:text-rose-400';
+      } else {
+        answeredStatus.textContent = 'Henüz yanıtlanmadı';
+        answeredStatus.className = 'font-medium text-slate-500 dark:text-slate-400';
+      }
+
+      optionsContainer.innerHTML = '';
+      ['A', 'B', 'C', 'D'].forEach(letter => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.disabled = Boolean(chosen);
+
+        let styleClasses = 'bg-slate-50 dark:bg-slate-800/60 border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-100 hover:border-indigo-400 dark:hover:border-indigo-500 hover:bg-indigo-50/40 dark:hover:bg-indigo-950/30';
+        let badgeClasses = 'bg-white dark:bg-slate-900 border-slate-300 dark:border-slate-600 text-slate-700 dark:text-slate-200';
+
+        if (chosen) {
+          if (letter === q.answer) {
+            styleClasses = 'bg-emerald-50 dark:bg-emerald-950/50 border-emerald-500 text-emerald-900 dark:text-emerald-100';
+            badgeClasses = 'bg-emerald-500 border-emerald-500 text-white';
+          } else if (letter === chosen && chosen !== q.answer) {
+            styleClasses = 'bg-rose-50 dark:bg-rose-950/50 border-rose-500 text-rose-900 dark:text-rose-100';
+            badgeClasses = 'bg-rose-500 border-rose-500 text-white';
+          } else {
+            styleClasses = 'bg-slate-50/60 dark:bg-slate-800/30 border-slate-200 dark:border-slate-800 text-slate-400 dark:text-slate-500';
+            badgeClasses = 'bg-slate-100 dark:bg-slate-800 border-slate-200 dark:border-slate-700 text-slate-400 dark:text-slate-500';
+          }
+        }
+
+        btn.className = `option-btn w-full text-left p-3.5 sm:p-4 rounded-xl border-2 flex items-start gap-3 ${styleClasses}`;
+        btn.innerHTML = `
+          <span class="shrink-0 w-7 h-7 rounded-lg border font-bold text-xs flex items-center justify-center ${badgeClasses}">${letter}</span>
+          <span class="text-sm sm:text-[15px] leading-snug pt-0.5">${q.options[letter]}</span>
+        `;
+
+        btn.addEventListener('click', () => selectOption(letter));
+        optionsContainer.appendChild(btn);
+      });
+
+      // Geri bildirim kutusu
+      if (chosen) {
+        feedbackBox.classList.remove('hidden');
+        if (chosen === q.answer) {
+          feedbackBox.className = 'mt-5 p-3.5 rounded-xl text-sm font-medium border bg-emerald-50 dark:bg-emerald-950/40 border-emerald-200 dark:border-emerald-800 text-emerald-800 dark:text-emerald-200';
+          feedbackBox.textContent = `Harika! Doğru cevap: ${q.answer}) ${q.options[q.answer]}`;
+        } else {
+          feedbackBox.className = 'mt-5 p-3.5 rounded-xl text-sm font-medium border bg-rose-50 dark:bg-rose-950/40 border-rose-200 dark:border-rose-800 text-rose-800 dark:text-rose-200';
+          feedbackBox.textContent = `Yanlış seçim. Doğru cevap: ${q.answer}) ${q.options[q.answer]}`;
+        }
+      } else {
+        feedbackBox.classList.add('hidden');
+      }
+
+      prevBtn.disabled = currentIndex === 0;
+      nextBtn.textContent = currentIndex === quizQuestions.length - 1 ? 'Sonuçları Gör' : 'Sonraki';
+      updateStats();
+    }
+
+    // Seçenek Seçme
+    function selectOption(letter) {
+      const q = quizQuestions[currentIndex];
+      if (userAnswers[q.id]) return;
+      userAnswers[q.id] = letter;
+      renderQuestion();
+      renderPalette();
+    }
+
+    // Soru Gezgini Render
+    function renderPalette() {
+      paletteGrid.innerHTML = '';
+      quizQuestions.forEach((q, idx) => {
+        const chosen = userAnswers[q.id];
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.textContent = idx + 1;
+
+        let colorClasses = 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700';
+        if (chosen) {
+          colorClasses = chosen === q.answer
+            ? 'bg-emerald-500 text-white hover:bg-emerald-600'
+            : 'bg-rose-500 text-white hover:bg-rose-600';
+        }
+        const activeRing = idx === currentIndex ? 'ring-2 ring-offset-2 ring-indigo-600 dark:ring-offset-slate-900' : '';
+
+        btn.className = `h-9 rounded-lg text-xs font-bold transition ${colorClasses} ${activeRing}`;
+        btn.addEventListener('click', () => {
+          currentIndex = idx;
+          renderQuestion();
+          renderPalette();
+        });
+        paletteGrid.appendChild(btn);
+      });
+    }
+
+    // Sonuç Ekranı Göster
+    function showResults() {
+      let correct = 0;
+      let wrong = 0;
+      const wrongList = [];
+
+      const levelStats = {
+        easy: { label: 'Kolay Seviye', color: 'bg-emerald-500', total: 0, correct: 0 },
+        medium: { label: 'Orta Seviye', color: 'bg-amber-500', total: 0, correct: 0 },
+        hard: { label: 'Zor Seviye', color: 'bg-rose-500', total: 0, correct: 0 }
+      };
+
+      quizQuestions.forEach(q => {
+        levelStats[q.level].total++;
+        const chosen = userAnswers[q.id];
+        if (!chosen) return;
+        if (chosen === q.answer) {
+          correct++;
+          levelStats[q.level].correct++;
+        } else {
+          wrong++;
+          wrongList.push(q);
+        }
+      });
+
+      const empty = quizQuestions.length - correct - wrong;
+      const percent = quizQuestions.length ? Math.round((correct / quizQuestions.length) * 100) : 0;
+
+      document.getElementById('resPercent').textContent = `${percent}%`;
+      document.getElementById('resCorrect').textContent = correct;
+      document.getElementById('resWrong').textContent = wrong;
+      document.getElementById('resEmpty').textContent = empty;
+      document.getElementById('resScore').textContent = `${percent} / 100`;
+
+      const resultEmoji = document.getElementById('resultEmoji');
+      const resultSubtitle = document.getElementById('resultSubtitle');
+      if (percent >= 85) {
+        resultEmoji.textContent = '🏆';
+        resultSubtitle.textContent = 'Mükemmel sonuç! Konulara son derece hakimsin.';
+      } else if (percent >= 65) {
+        resultEmoji.textContent = '👏';
+        resultSubtitle.textContent = 'Güzel performans! Birkaç tekrar ile tam puan alabilirsin.';
+      } else {
+        resultEmoji.textContent = '📘';
+        resultSubtitle.textContent = 'Yanlış yaptığın soruları tekrar çözerek eksiklerini kapatabilirsin.';
+      }
+
+      // Seviye Bazlı Analiz Barları
+      const analysisContainer = document.getElementById('levelAnalysisContainer');
+      analysisContainer.innerHTML = '';
+      ['easy', 'medium', 'hard'].forEach(lvl => {
+        const s = levelStats[lvl];
+        if (s.total === 0) return;
+        const pct = Math.round((s.correct / s.total) * 100);
+        const row = document.createElement('div');
+        row.className = 'p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/70';
+        row.innerHTML = `
+          <div class="flex items-center justify-between text-xs sm:text-sm font-semibold mb-2">
+            <span class="text-slate-800 dark:text-slate-200">${s.label}</span>
+            <span class="text-slate-600 dark:text-slate-400">${s.correct} / ${s.total} Doğru (%${pct})</span>
+          </div>
+          <div class="w-full h-2 bg-slate-200 dark:bg-slate-700 rounded-full overflow-hidden">
+            <div class="h-full ${s.color} rounded-full transition-all duration-500" style="width: ${pct}%"></div>
+          </div>
+        `;
+        analysisContainer.appendChild(row);
+      });
+
+      // Yanlışları Tekrar Çöz butonu
+      retryWrongBtn.disabled = wrongList.length === 0;
+      retryWrongBtn.textContent = wrongList.length > 0
+        ? `Yanlışları Tekrar Çöz (${wrongList.length})`
+        : 'Yanlış Soru Yok';
+
+      retryWrongBtn.onclick = () => {
+        if (wrongList.length > 0) {
+          startQuiz(wrongList);
+        }
+      };
+
+      showScreen(resultScreen);
+    }
+
+    // Event Listenerlar
+    startQuizBtn.addEventListener('click', () => startQuiz());
+    prevBtn.addEventListener('click', () => {
+      if (currentIndex > 0) {
+        currentIndex--;
+        renderQuestion();
+        renderPalette();
+      }
+    });
+    nextBtn.addEventListener('click', () => {
+      if (currentIndex < quizQuestions.length - 1) {
+        currentIndex++;
+        renderQuestion();
+        renderPalette();
+      } else {
+        showResults();
+      }
+    });
+    finishBtn.addEventListener('click', showResults);
+    restartAllBtn.addEventListener('click', () => startQuiz());
+    backToHomeBtn.addEventListener('click', () => showScreen(startScreen));
+    homeLogoBtn.addEventListener('click', () => showScreen(startScreen));
+
+    // Klavye Kısayolları (A/B/C/D ve Ok tuşları)
+    document.addEventListener('keydown', (e) => {
+      if (quizScreen.classList.contains('hidden')) return;
+      const key = e.key.toUpperCase();
+      if (['A', 'B', 'C', 'D'].includes(key)) {
+        selectOption(key);
+      } else if (e.key === 'ArrowRight') {
+        nextBtn.click();
+      } else if (e.key === 'ArrowLeft') {
+        prevBtn.click();
+      }
+    });
+
+    initTheme();
+  </script>
+</body>
+</html>

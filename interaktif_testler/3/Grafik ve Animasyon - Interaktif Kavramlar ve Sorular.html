@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Grafik ve Animasyon: Kavramlar ve Sorular</title><style>
+:root{--bg:#edf1f5;--panel:#fff;--ink:#17212d;--soft:#55637a;--line:#d3dbe4;--line2:#8494a6;--acc:#245a8a;--accbg:#e3eef8;--sun:#ffd43b;
+--ok:#14713f;--okbg:#e1f4e8;--no:#b3261e;--nobg:#fbe8e6;--code:#f5f8fb;--kw:#8a2f8f;--str:#1d6b3a;--num:#a34b00;--com:#66758a;
+--mono:"Cascadia Code","JetBrains Mono",Consolas,ui-monospace,Menlo,monospace;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#111820;--panel:#19222d;--ink:#e5ebf2;--soft:#a3b1c2;--line:#2e3b4a;--line2:#71839a;--acc:#7fb8ea;--accbg:#1d3449;
+--ok:#6fd398;--okbg:#16342a;--no:#ff9d94;--nobg:#432422;--code:#131b24;--kw:#d79be0;--str:#8fd6a5;--num:#f0ac72;--com:#8c9db1;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#111820;--panel:#19222d;--ink:#e5ebf2;--soft:#a3b1c2;--line:#2e3b4a;--line2:#71839a;--acc:#7fb8ea;--accbg:#1d3449;
+--ok:#6fd398;--okbg:#16342a;--no:#ff9d94;--nobg:#432422;--code:#131b24;--kw:#d79be0;--str:#8fd6a5;--num:#f0ac72;--com:#8c9db1;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Segoe UI",system-ui,-apple-system,Roboto,sans-serif}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.app{display:grid;grid-template-columns:290px minmax(0,1fr);max-width:1160px;margin:auto}
+aside{position:sticky;top:0;height:100vh;overflow:auto;padding:26px 18px 20px;display:flex;flex-direction:column;gap:18px}
+.brand{font-weight:700;font-size:19px;line-height:1.25;padding:0 10px}
+.total{color:var(--soft);font-size:14px;margin-top:4px;font-weight:400}
+nav{display:flex;flex-direction:column;gap:2px}
+nav button{display:grid;grid-template-columns:38px 1fr;column-gap:8px;align-items:start;text-align:left;border:0;background:none;padding:9px 10px;border-radius:8px}
+nav button:hover{background:var(--accbg)}
+nav button[aria-current]{background:var(--panel);box-shadow:inset 4px 0 0 var(--sun)}
+nav .no{font-weight:700;font-variant-numeric:tabular-nums}
+nav .ad{font-size:14.5px;line-height:1.35}
+.pips{display:flex;gap:4px;margin-top:6px}
+.pips i{width:16px;height:6px;border-radius:2px;border:1px solid var(--line2)}
+.pips i.s{background:var(--line2)}.pips i.d{background:var(--ok);border-color:var(--ok)}.pips i.y{background:var(--no);border-color:var(--no)}
+.set{margin-top:auto;padding:0 10px;display:flex;flex-direction:column;gap:10px;font-size:14px}
+fieldset{border:0;padding:0;margin:0}legend{padding:0;color:var(--soft);margin-bottom:4px}
+label.r{display:flex;gap:8px;align-items:flex-start;padding:3px 0;cursor:pointer}
+input[type=radio],input[type=checkbox]{accent-color:var(--acc);width:17px;height:17px;margin:3px 0 0;flex:none}
+.link{border:0;background:none;padding:4px 0;text-align:left;color:var(--acc);text-decoration:underline;text-underline-offset:3px}
+main{padding:30px 24px 80px;min-width:0}
+h1{font-size:30px;line-height:1.2;margin:0;text-wrap:balance}
+.sub{color:var(--soft);margin:6px 0 0}
+h2{font-size:21px;margin:38px 0 14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:20px 22px;margin:0 0 16px}
+.top{display:flex;justify-content:space-between;gap:12px;font-size:14px;color:var(--soft);font-weight:600}
+.q{font-size:17.5px;font-weight:600;margin:6px 0 14px}
+code{font-family:var(--mono);font-size:.88em;background:var(--code);border:1px solid var(--line);border-radius:5px;padding:1px 5px;overflow-wrap:anywhere;-webkit-box-decoration-break:clone;box-decoration-break:clone;font-weight:400}
+pre{margin:0 0 14px;background:var(--code);border:1px solid var(--line);border-radius:8px;padding:14px 16px;overflow:auto;font:14px/1.55 var(--mono);tab-size:4}
+pre .k{color:var(--kw)}pre .s{color:var(--str)}pre .n{color:var(--num)}pre .c{color:var(--com)}
+.opts{display:grid;gap:7px}
+.o{display:grid;grid-template-columns:26px 1fr auto;gap:8px;text-align:left;width:100%;background:none;border:1px solid var(--line2);border-radius:8px;padding:10px 12px;align-items:baseline}
+.o b{color:var(--soft)}
+.o:hover:not([disabled]){border-color:var(--acc);background:var(--accbg)}
+.o[aria-pressed=true]{border-color:var(--acc);background:var(--accbg);box-shadow:inset 0 0 0 1px var(--acc)}
+.o[disabled]{cursor:default;border-color:var(--line);color:inherit;opacity:1}
+.o.d{border-color:var(--ok);background:var(--okbg);box-shadow:inset 0 0 0 1px var(--ok)}
+.o.y{border-color:var(--no);background:var(--nobg);box-shadow:inset 0 0 0 1px var(--no)}
+.o em{font-style:normal;font-size:13.5px;font-weight:600}.o.d em{color:var(--ok)}.o.y em{color:var(--no)}
+.why{margin-top:14px;padding-top:12px;border-top:1px dashed var(--line2)}
+.why p{margin:0}.why strong.v{display:block;margin-bottom:2px}.v.d{color:var(--ok)}.v.y{color:var(--no)}.v.b{color:var(--soft)}
+.btn{background:var(--acc);color:var(--panel);border:1px solid var(--acc);border-radius:8px;padding:10px 18px;font-weight:600}
+.btn.g{background:none;color:var(--acc)}
+.end{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin:20px 0 0}
+.end p{margin:0;font-weight:600;margin-right:auto}
+.st p{margin:4px 0 12px}
+textarea{width:100%;min-height:120px;max-height:520px;field-sizing:content;resize:vertical;background:var(--code);color:var(--ink);border:1px solid var(--line2);border-radius:8px;padding:12px 14px;font:14px/1.55 var(--mono);tab-size:4}
+textarea::placeholder{color:var(--soft);opacity:1}
+.chk{display:flex;gap:8px;font-weight:600;color:var(--ink);cursor:pointer}
+.hint{font-size:13.5px;color:var(--soft);margin:-6px 0 14px}
+.kb{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-top:10px}.kb .btn{padding:8px 16px}.btn[disabled]{opacity:.6;cursor:default}
+.mark{font-weight:700}.mark.d{color:var(--ok)}.mark.y{color:var(--no)}.mark.b{color:var(--soft);font-weight:600}
+.res{margin-top:14px;border:1px solid var(--line);border-left:4px solid var(--line2);border-radius:8px;padding:14px 16px}
+.res.d{border-left-color:var(--ok)}.res.y{border-left-color:var(--no)}
+.res>*{margin:0 0 10px!important}.res>:last-child{margin-bottom:0!important}
+.res pre{padding:9px 12px;white-space:pre-wrap;overflow-wrap:anywhere}
+.res .en{font:13.5px/1.5 var(--mono);color:var(--no);overflow-wrap:anywhere}
+.res ul{list-style:none;padding:0;display:grid;gap:8px}.res li{display:grid;grid-template-columns:20px 1fr;gap:6px}
+.res li>b{font-weight:700}.res li.d>b{color:var(--ok)}.res li.y>b{color:var(--no)}.res li small{display:block;font-size:14.5px;color:var(--ink);margin-top:2px}.res li.y span>span{font-weight:600}
+.res summary{cursor:pointer;color:var(--acc)}.res details pre{margin:8px 0 0}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media (max-width:820px){.app{display:block}aside{position:static;height:auto;padding:18px 16px 0;gap:12px}
+nav{flex-direction:row;overflow-x:auto;gap:8px;padding:4px 4px 8px}
+nav button{display:block;flex:0 0 auto;background:var(--panel);border:1px solid var(--line)}nav button[aria-current]{box-shadow:inset 0 -4px 0 var(--sun)}
+nav .ad{display:none}nav .w{display:inline}
+.set{margin:0;flex-flow:row wrap;gap:6px 20px}.set fieldset{flex:1 1 100%}
+.brand,.set{padding:0}.o{grid-template-columns:22px 1fr}.o em{grid-column:2}.o em:empty{display:none}main{padding:22px 16px 60px}h1{font-size:25px}.card{padding:16px}}
+@media (min-width:821px){nav .w{display:none}}
+
+.bar{height:6px;border-radius:3px;background:var(--line);margin-top:7px;overflow:hidden}.bar i{display:block;height:100%;background:var(--ok)}
+nav .ad{display:block}
+.tools{display:flex;flex-wrap:wrap;gap:4px 20px;align-items:center;margin:-4px 0 14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(235px,1fr));gap:12px}
+.k{background:var(--panel);border:1px solid var(--line);border-radius:12px;display:flex;flex-direction:column}
+.k.b{border-color:var(--ok)}.k.t{border-color:var(--no)}
+.yuz{flex:1;border:0;background:none;padding:18px 16px 12px;min-height:128px;text-align:left;border-radius:12px;display:flex;flex-direction:column;gap:6px}
+.yuz:hover{background:var(--accbg)}
+.yuz .on{font-size:18px;font-weight:650;line-height:1.35}.yuz .on.uz{font-size:16px;font-weight:500}
+.yuz .ark{font-size:15.5px;border-top:1px dashed var(--line2);padding-top:8px;margin-top:2px}.yuz .ark.kisa{font-weight:650}
+.yuz .ip{font-size:13.5px;color:var(--soft);margin-top:auto}
+.yuz .hf{font-size:13px;color:var(--soft);font-weight:600}
+.oy{display:flex;gap:6px;padding:0 12px 12px}
+.oy button{flex:1;border:1px solid var(--line2);background:none;border-radius:7px;padding:6px 4px;font-size:14px}
+.oy button:hover{background:var(--accbg)}
+.oy [data-o=b][aria-pressed=true]{background:var(--okbg);border-color:var(--ok);color:var(--ok);font-weight:650}
+.oy [data-o=t][aria-pressed=true]{background:var(--nobg);border-color:var(--no);color:var(--no);font-weight:650}
+.ss{padding:16px 20px}.ss.b{border-color:var(--ok)}.ss.t{border-color:var(--no)}.ss .q{margin:4px 0 8px}.ss .cv{margin:0 0 12px;max-width:68ch}.ss .oy{padding:0;max-width:300px}
+.iki{grid-template-columns:1fr 1fr}
+.o{grid-template-columns:1fr auto}
+@media (max-width:820px){nav .ad{display:none}.o em{grid-column:1}.grid,.iki{grid-template-columns:1fr}.yuz{min-height:0}}
+</style></head><body>
+<div class="app"><aside>
+<div class="brand">Grafik ve Animasyon: Kavramlar ve Sorular<div class="total" id="total"></div></div>
+<nav id="nav" aria-label="Haftalar"></nav>
+<div class="set"><fieldset><legend>Kartın ön yüzünde ne olsun?</legend>
+<label class="r"><input type="radio" name="on" value="k"> Kavram</label><label class="r"><input type="radio" name="on" value="t"> Tanım</label></fieldset>
+<button class="link" id="theme"></button><button class="link" id="wipe">Tüm ilerlemeyi sil</button></div>
+</aside><main id="main" tabindex="-1" style="outline:none"></main></div>
+<script>
+const D=[{"h": "2", "k": "Görsel Tasarımın Temelleri", "a": [["Raster", "Piksel tabanlı; büyütünce bozulur"], ["Vektör", "Matematiksel; her ölçekte net"], ["RGB", "Işık temelli, ekran için, toplamsal"], ["CMYK", "Mürekkep temelli, baskı için, çıkarımsal"], ["Grayscale", "Siyah-beyaz arası tüm gri tonlar"], ["HEX", "Rengin onaltılık yazımı, #RRGGBB"], ["Monochrome", "Yalnızca siyah ve beyaz, ara ton yok"], ["Piksel", "Görüntünün en küçük yapı taşı"], ["Çözünürlük", "Görüntüdeki piksel sayısı (ekran)"], ["DPI", "İnç başına nokta sayısı (baskı)"], ["SVG", "XML tabanlı, kodla yazılan vektör"], ["CRAP", "Kontrast, Tekrar, Hizalama, Yakınlık"]], "s": [["Logo hangi formatta saklanmalı?", "Vektör (tercihen SVG veya AI). Her boyutta kalitesi bozulmaz."], ["Saydam bir web görseli hangi format?", "PNG. Fotoğrafsa ve saydamlık gerekmiyorsa JPEG de olur."], ["RGB ve CMYK farkı tek cümlede?", "RGB ekran (ışık) içindir, CMYK baskı (mürekkep) içindir."], ["Çözünürlük ile DPI aynı şey mi?", "Hayır. Çözünürlük piksel sayısıdır (ekran); DPI inç başına nokta sayısıdır (baskı)."], ["Grayscale ile Monochrome farkı?", "Grayscale’de yüzlerce gri tonu vardır; monochrome’da yalnızca siyah ve beyaz."], ["#FFFFFF hangi renktir, neden?", "Beyaz. Üç kanal da en yüksek değerde (FF = 255); tüm ışık birleşince beyaz oluşur."]]}, {"h": "3", "k": "Photoshop – Temel", "a": [["Photoshop", "Sektör standardı raster görüntü editörü"], ["Photopea", "Tarayıcıda çalışan ücretsiz muadil"], ["Katman", "Şeffaf aset gibi; her öğe ayrı katmanda"], ["Görünürlük", "Göz simgesiyle gizleme ve gösterme"], ["Opaklık", "Katmanın saydamlık yüzdesi, %0–100"], ["Seçim", "Yalnızca bir bölümü düzenlemek için işaretleme"], ["Maske", "Beyaz görünür, siyah gizli, gri yarı saydam"], ["PSD", "Katmanları koruyan çalışma dosyası"], ["PPI", "Belge çözünürlüğü: ekran 72, baskı 300"], ["Kırpma", "Kenarları keserek yeniden çerçeveleme"]], "s": [["Neden Photoshop yerine Photopea?", "Tarayıcıda ücretsiz çalışır, kurulum gerektirmez ve arayüzü Photoshop’la neredeyse aynıdır."], ["Katman neden bu kadar önemli?", "Her öğe bağımsız düzenlenir, sıralanır ve gizlenir. Birini değiştirmek diğerlerine zarar vermez."], ["Maskede beyaz mı görünür, siyah mı?", "Beyaz görünür, siyah gizler. Gri tonlar yarı saydamlık verir."], ["Çalışmamı hangi formatta kaydetmeliyim?", "Devam edecekseniz PSD; paylaşacaksanız PNG (saydamlık gerekiyorsa) ya da JPEG (fotoğrafsa)."], ["Silmek yerine neden maske?", "Silmek kalıcıdır; maske geri dönülebilir. Gizlenen kısım istendiğinde geri gelir."], ["Afiş basılacak; belgeyi nasıl açarım?", "cm/mm cinsinden boyut, 300 PPI ve CMYK renk modu."]]}, {"h": "4", "k": "Photoshop – Uygulama", "a": [["Retüş", "Kusurları doğal biçimde temizleme"], ["Spot Healing", "Tek tıkla küçük leke temizleme"], ["Healing Brush", "Kaynaktan örnekleyip harmanlayarak onarma"], ["Clone Stamp", "Bir bölgeyi birebir kopyalayıp basma"], ["Histogram", "Piksellerin parlaklığa göre dağılımı"], ["Levels", "Siyah, orta ve beyaz noktayla ton ayarı"], ["Curves", "Tonları eğriyle hassas ayarlama"], ["Hue/Saturation", "Renk tonu, doygunluk, parlaklık"], ["Ayar katmanı", "Geri dönülebilir renk ve ton düzeltme"], ["Metin katmanı", "Her zaman düzenlenebilir yazı"], ["Şekil", "Program içinde vektörel; fill, stroke"], ["Save for Web", "Web için küçük boyutlu dışa aktarma"]], "s": [["Healing Brush ile Clone Stamp farkı?", "Clone Stamp kaynağı birebir kopyalar. Healing Brush kopyalarken doku ve tonla harmanlar; daha doğal sonuç verir."], ["Renk düzeltmeyi neden ayar katmanıyla?", "Ayar katmanı orijinal piksellere dokunmaz; düzeltme istenen an değiştirilir ya da kaldırılır."], ["Web görseli için kaç PPI?", "72 PPI yeterlidir. Ekranda önemli olan piksel boyutudur."], ["Saydam arka planlı logo hangi format?", "PNG. JPEG saydamlığı desteklemez."], ["Metnin fontunu sonradan değiştirebilir miyim?", "Evet. Metin ayrı bir katmanda ve düzenlenebilir kalır."], ["Histogram sola yığılmışsa ne demek?", "Görüntü karanlıktır. Levels ya da Curves ile açılabilir."]]}, {"h": "5", "k": "Canva", "a": [["Canva", "Tarayıcıda çalışan şablon tabanlı hızlı tasarım aracı"], ["Şablon", "Hazır, düzenlenebilir tasarım taslağı"], ["Element", "Kütüphanedeki fotoğraf, ikon, şekil öğeleri"], ["Font pairing", "Birbiriyle uyumlu hazır font eşleştirmesi"], ["Marka kiti", "Renk, font ve logonun bir kez tanımlanması"], ["Design token", "Marka değerlerinin kodda değişken olarak tutulması"], ["Bulut", "Tasarımların internette saklanıp her yerden erişilmesi"], ["PDF Baskı", "Matbaa için yüksek çözünürlüklü PDF"]], "s": [["Canva mı Photoshop mu daha iyi?", "Biri diğerinden iyi değil. Hız ve şablon için Canva, piksel kontrolü ve retüş için Photoshop."], ["Şablon kullanmak kopya mı olur?", "Hayır. Şablon başlangıç düzenidir; içerik, renk ve görsellerle özgünleşir."], ["Marka kiti neden önemli?", "Tutarlılık sağlar. Aynı renk ve fontların tekrarı marka kimliği oluşturur."], ["Poster baskıya gidecek, hangi format?", "PDF, tercihen PDF Baskı. Ekranda gösterilecekse PNG."], ["İnternet olmadan Canva kullanılır mı?", "Canva bulut tabanlıdır; temel kullanım için internet gerekir."], ["Taç simgeli öğe ne demek?", "Pro (ücretli) içerik. Ücretsiz planda taçsız öğeler kullanılır."]]}, {"h": "6", "k": "Figma – Temel", "a": [["UI", "Kullanıcı arayüzü; görünen yüz"], ["UX", "Kullanıcı deneyimi; kolaylık ve akış"], ["Figma", "Tarayıcıda çalışan arayüz tasarım aracı"], ["Frame", "Bir ekranı ya da sayfayı temsil eden çerçeve"], ["Fill / Stroke", "Dolgu rengi / kenarlık rengi"], ["Stil", "Kaydedilip tekrar kullanılan renk ve yazı biçimi"], ["Auto-layout", "Otomatik hizalama ve boşluk; flexbox"], ["Bileşen", "Yeniden kullanılabilir öğe"], ["Instance", "Bir bileşenin kopyası"], ["Design-to-code", "Tasarımdan ölçü, renk ve CSS alma"]], "s": [["UI ile UX farkı nedir?", "UI görünümdür (renk, buton, düzen); UX kullanım deneyimidir (kolaylık, akış)."], ["Programcıysam neden Figma?", "Tasarımlar ekipte Figma ile gelir. Figma okumak tasarımı koda dökmeyi kolaylaştırır."], ["Frame, Photoshop belgesine mi benzer?", "Evet. Frame bir ekranı temsil eder; her ekran ayrı bir frame olur."], ["Auto-layout neye benzer?", "Flexbox’a. Öğeleri hizalar, boşlukları eşitler, içerik değişince düzeni yeniler."], ["Bileşen neden kullanışlı?", "Ana bileşen değişince tüm kopyalar güncellenir; tıpkı bir fonksiyon gibi."], ["Figma ücretli mi?", "Ücretsiz sürüm öğrenciler için yeterlidir; ayrıca ücretsiz eğitim planı vardır."]]}, {"h": "7", "k": "Figma – Uygulama", "a": [["Wireframe", "Renksiz kaba taslak; önce düzen"], ["Mockup", "Renkli, ayrıntılı statik tasarım"], ["Prototip", "Tıklanabilir, ekran geçişli tasarım"], ["Trigger", "Etkileşimi başlatan olay"], ["Action", "Etkileşimin sonucu"], ["Flow", "Ekranların bağlı tıklanabilir yolu"], ["Inspect", "Tasarımdan ölçü, renk ve CSS okuma"], ["Handoff", "Tasarımın geliştiriciye teslimi"], ["Design system", "Stil, bileşen ve kuralların bütünü"], ["Smart animate", "Ekranlar arası yumuşak geçiş"]], "s": [["Wireframe ile mockup farkı?", "Wireframe renksiz kaba taslaktır; mockup renk, font ve görselle ayrıntılı statik tasarımdır."], ["Prototip gerçek uygulama mı?", "Hayır. Tıklanabilir bir taslaktır, arkasında kod yoktur; ama nasıl çalışacağını göstermeye yeter."], ["Etkileşim neyden oluşur?", "Tetikleyici + eylem + animasyon. Örnek: tıklama, başka ekrana git, kaydırma."], ["Inspect programcıya ne kazandırır?", "Hazır ölçü, renk (HEX) ve CSS. Tasarım tahmin edilmeden birebir kodlanır."], ["Handoff için tasarımı nasıl gönderirim?", "Dosya bağlantısını paylaşırsınız; geliştirici her zaman en güncel hâli görür."], ["Tasarım sistemi ne işe yarar?", "Stil ve bileşenleri standartlaştırır; büyük projelerde tutarlılık ve hız sağlar."]]}, {"h": "10", "k": "Tasarımda Yapay Zekaya Giriş", "a": [["Üretken YZ", "Yeni içerik (görsel/metin/ses) üretebilen yapay zeka"], ["Prompt", "Modele ne üreteceğini söyleyen metin"], ["Eğitim verisi", "Modelin öğrendiği görsel + açıklama çiftleri"], ["Difüzyon", "Gürültüyü adım adım görsele çeviren yöntem"], ["Seed", "Başlangıç gürültüsünü belirleyen sayı"], ["Midjourney", "Sanatsal sonuçlarıyla bilinen araç"], ["DALL·E", "OpenAI’nin görsel üretme modeli"], ["Stable Diffusion", "Açık kaynak, yerelde çalışabilen model"], ["Adobe Firefly", "Lisanslı veriyle eğitilmiş, ticari-güvenli araç"]], "s": [["YZ görseli internetten mi buluyor?", "Hayır. Var olan görseli bulmaz; öğrendiği örüntülerden sıfırdan yeni bir görsel üretir."], ["Model görselleri kopyalıyor mu?", "Doğrudan kopyalamaz. Milyonlarca örnekten öğrendiği kavramları yeni bir kombinasyonda birleştirir."], ["Aynı prompt neden farklı sonuç veriyor?", "Her üretim farklı bir seed (başlangıç gürültüsü) ile başlar. Seed sabitlenirse sonuç tekrarlanabilir."], ["Görseli ticari işte kullanabilir miyim?", "Aracın kullanım şartlarına bağlıdır. Firefly ticari kullanıma daha güvenlidir; yine de şartları okuyun."], ["Sanatçı tarzını taklit etmek sorun mu?", "Tartışmalı. Yaşayan bir sanatçının adını/tarzını birebir taklit etmemek daha güvenli ve etiktir."], ["YZ tasarımcının işini alacak mı?", "YZ bir araçtır. Üretimi hızlandırır; yönlendirme, seçim ve son karar insana aittir."]]}, {"h": "11", "k": "YZ ile Görsel Üretimi ve Prompt", "a": [["Prompt", "YZ’ye ne üreteceğini anlatan metin"], ["Prompt yapısı", "Konu + Stil + Kompozisyon + Teknik"], ["Konu", "Ne görmek istediğiniz (en önemli kısım)"], ["Stil", "Görselin türü (fotoğraf, illüstrasyon, 3D)"], ["Kompozisyon", "Açı, çerçeveleme ve ışık"], ["En-boy oranı", "Görselin şekli (1:1, 16:9, 9:16)"], ["Negatif prompt", "İstemediğiniz şeyleri belirtme"], ["İterasyon", "Prompt’u adım adım geliştirme"], ["Referans görsel", "Örnek görselle stil/kompozisyon gösterme"]], "s": [["Aynı araç neden bazen kötü sonuç veriyor?", "Çoğu zaman sorun araçta değil, prompt’tadır. Belirsiz prompt belirsiz, net prompt isabetli sonuç verir."], ["İyi bir prompt’ta ne olmalı?", "Konu, stil, kompozisyon ve teknik. Hepsi şart değil ama netlik önemlidir."], ["İlk denemede istediğimi alamazsam?", "Normaldir. Her seferinde tek bir şey ekleyip etkisini görün, prompt’u kademeli geliştirin."], ["Sanatçı tarzında görsel isteyebilir miyim?", "Tarihsel akımlar (empresyonizm gibi) güvenlidir. Yaşayan bir sanatçının adını/tarzını birebir taklit etmeyin."], ["Negatif prompt her araçta var mı?", "Aynı biçimde değil. Bazı araçlarda ayrı bir alan vardır; bazılarında istemediğinizi prompt içinde yazarsınız."], ["En-boy oranı neden önemli?", "Görselin nerede kullanılacağını belirler. Yanlış oranla üretilen görsel sayfaya konurken kırpılır."]]}, {"h": "12", "k": "YZ Destekli Tasarım Araçları", "a": [["Magic Studio", "Canva’nın YZ özellikleri paketi"], ["Figma AI", "İlk taslak ve otomatik düzenleme"], ["Generative Fill", "Seçili alanı doldurma / nesne silme"], ["Generative Expand", "Görselin kenarlarını büyütme"], ["Gamma", "Metinden otomatik sunum aracı"], ["Maske", "Neyin değişeceğini gösteren siyah-beyaz resim"], ["Alfa kanalı", "Pikselin saydamlık değeri"], ["Upscale", "Görseli kaliteli biçimde büyütme"], ["Ham madde", "Üzerine çalışılacak başlangıç çıktısı"]], "s": [["Ayrı bir YZ aracı öğrenmem gerekir mi?", "Şart değil. YZ zaten Canva, Figma ve Photoshop gibi bildiğiniz araçların içinde."], ["Generative Fill ne yapar?", "Seçtiğiniz alanı açıklamanıza göre doldurur. Boş bırakırsanız nesneyi silip arka planı tamamlar."], ["Fill ile Expand farkı nedir?", "Fill görselin içindeki bir alanı değiştirir; Expand görselin kenarlarını dışarı doğru büyütür."], ["Arka planı silinmiş görsel neden JPG olmaz?", "JPG saydamlığı (alfa kanalı) desteklemez. PNG veya WebP kullanın."], ["Gamma sunumu bitmiş sayılır mı?", "Hayır. Hızlı bir taslak verir; metni ve tasarımı elle düzenleyip son hâli siz verirsiniz."], ["YZ tasarımın tamamını yapar mı?", "Hayır. YZ ham madde ve hız sağlar; yönlendirme, seçim ve son rötuş tasarımcıya aittir."]]}];
+const KEY='bpp251-kavramlar-v1',$=s=>document.querySelector(s);
+const fresh=()=>({view:D[0].h,on:'k',theme:'',oy:{},ts:{},tur:{}});
+let S=fresh();try{const o=JSON.parse(localStorage.getItem(KEY));if(o)S=Object.assign(S,o)}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+/* kimlikler: 2.a0 kavram, 2.s0 soru; test cevabı S.ts['2.a0'] */
+const X={};D.forEach(w=>['a','s'].forEach(t=>w[t].forEach((p,i)=>{const id=w.h+'.'+t+i;X[id]={id,w,t,i,on:p[0],ar:p[1]}})));
+const all=Object.values(X),of=(h,t)=>all.filter(x=>x.w.h===h&&(!t||x.t===t));
+let acik=new Set(),tekrar=[];
+const tekrarMi=x=>S.oy[x.id]==='t'||(S.ts[x.id]!==undefined&&S.ts[x.id]!==x.i);
+function kar(a,tohum){let h=2166136261;for(const c of tohum)h=Math.imul(h^c.charCodeAt(0),16777619);a=a.slice();
+  for(let i=a.length-1;i>0;i--){h=Math.imul(h^(h>>>15),2246822507)+0x9e3779b9|0;const j=(h>>>0)%(i+1);[a[i],a[j]]=[a[j],a[i]]}return a}
+const oy=x=>`<div class="oy"><button data-oy="${x.id}" data-o="b" aria-pressed="${S.oy[x.id]==='b'}">Biliyorum</button><button data-oy="${x.id}" data-o="t" aria-pressed="${S.oy[x.id]==='t'}">Tekrar et</button></div>`;
+function ic(x){
+  const a=acik.has(x.id),hf=S.view==='tekrar'?`<span class="hf">${x.w.h}. hafta</span>`:'';
+  if(x.t==='a'){const ters=S.on==='t',on=ters?x.ar:x.on,ar=ters?x.on:x.ar;
+    return `<button class="yuz" data-ac="${x.id}" aria-expanded="${a}">${hf}<span class="on${ters?' uz':''}">${esc(on)}</span>${a?`<span class="ark${ters?' kisa':''}">${esc(ar)}</span>`:`<span class="ip">${ters?'Hangi kavram? Görmek için tıkla':'Tanımı görmek için tıkla'}</span>`}</button>${a?oy(x):''}`}
+  return `${hf?`<div class="top">${hf}</div>`:''}<p class="q">${esc(x.on)}</p>${a?`<p class="cv">${esc(x.ar)}</p>${oy(x)}`:`<button class="link" data-ac="${x.id}">Cevabı göster</button>`}`}
+const sn=x=>(x.t==='a'?'k ':'card ss ')+(S.oy[x.id]||'');
+const kut=x=>`<${x.t==='a'?'div':'section'} class="${sn(x)}" id="x${x.id}">${ic(x)}</${x.t==='a'?'div':'section'}>`;
+function test(x){
+  const w=x.w,n=w.a.length,tur=S.tur[w.h]||0,c=S.ts[x.id],r=c!==undefined;
+  const y=kar([...Array(n).keys()].filter(i=>i!==x.i),x.id+'y'+tur).slice(0,3),o=kar([x.i,...y],x.id+'o'+tur);
+  return `<p class="q">${esc(x.ar)}</p><div class="opts iki">`+o.map(i=>{const d=r&&i===x.i,h=r&&i===c&&!d;
+    return `<button class="o${d?' d':h?' y':''}" data-ts="${x.id}" data-i="${i}"${r?' disabled':''}><span>${esc(w.a[i][0])}</span><em>${d?'Doğru cevap':h?'Senin cevabın':''}</em></button>`}).join('')+`</div><div aria-live="polite">${r?`<div class="why"><strong class="v ${c===x.i?'d':'y'}">${c===x.i?'Doğru':'Yanlış'}</strong>${c===x.i?'':`<p>${esc(w.a[c][0])}: ${esc(w.a[c][1])}</p>`}</div>`:''}</div>`}
+const tson=w=>{const a=of(w.h,'a'),c=a.filter(x=>S.ts[x.id]!==undefined).length,d=a.filter(x=>S.ts[x.id]===x.i).length;
+  return `<p>${c===a.length?`${a.length} tanımdan ${d} doğru.`:`${c}/${a.length} tanım cevaplandı${c?`, ${d} doğru`:''}.`}</p>${c?`<button class="btn g" data-reset="${w.h}">Testi baştan çöz</button>`:''}`};
+const hep=(h,t)=>`<div class="tools"><button class="link" data-hep="${h}" data-t="${t}">${of(h,t).every(x=>acik.has(x.id))?'Hepsini kapat':'Hepsini aç'}</button></div>`;
+function side(){
+  const b=all.filter(x=>S.oy[x.id]==='b').length,t=all.filter(tekrarMi).length;
+  $('#total').textContent=`${all.length} karttan ${b} tanesini biliyorsun`;
+  $('#nav').innerHTML=D.map(w=>{const a=of(w.h),n=a.filter(x=>S.oy[x.id]==='b').length;
+    return `<button data-view="${w.h}"${S.view===w.h?' aria-current="page"':''}><span class="no">${w.h}<span class="w">. hafta</span></span><span><span class="ad">${esc(w.k)}</span><span class="bar" style="display:block" role="img" aria-label="${a.length} karttan ${n} biliniyor"><i style="width:${n/a.length*100}%"></i></span></span></button>`}).join('')
+   +`<button data-view="tekrar"${S.view==='tekrar'?' aria-current="page"':''}><span class="no">${t}</span><span><span class="ad">Tekrar edilecekler</span><span class="w"> tekrar</span></span></button>`;
+  document.querySelectorAll('[name=on]').forEach(i=>i.checked=i.value===S.on);
+  $('#theme').textContent=isDark()?'Açık temaya geç':'Koyu temaya geç'}
+function render(){
+  const M=$('#main');
+  if(S.view==='tekrar'){const a=tekrar.filter(x=>x.t==='a'),s=tekrar.filter(x=>x.t==='s');
+    M.innerHTML=`<h1>Tekrar edilecekler</h1><p class="sub">${tekrar.length?'“Tekrar et” dediklerin ve testte yanlış yaptığın kavramlar. “Biliyorum” dediğin kart bu listeden çıkar.':'Tekrar edilecek kart yok. “Tekrar et” dediklerin ve testteki yanlışların burada toplanır.'}</p>`
+     +(a.length?`<h2>Anahtar Kavramlar</h2><div class="grid">${a.map(kut).join('')}</div>`:'')+(s.length?`<h2>Sık Sorulan Sorular</h2>${s.map(kut).join('')}`:'')}
+  else{const w=D.find(x=>x.h===S.view)||D[0];
+    M.innerHTML=`<h1>${w.h}. Hafta: ${esc(w.k)}</h1><p class="sub">${w.a.length} kavram, ${w.s.length} soru</p>`
+     +`<h2>Anahtar Kavramlar</h2><div id="ha">${hep(w.h,'a')}</div><div class="grid">${of(w.h,'a').map(kut).join('')}</div>`
+     +`<h2>Sık Sorulan Sorular</h2><div id="hs">${hep(w.h,'s')}</div>${of(w.h,'s').map(kut).join('')}`
+     +`<h2>Eşleştirme testi</h2><p class="hint">Her tanımın hangi kavrama ait olduğunu seç.</p>${kar(of(w.h,'a'),w.h+'s'+(S.tur[w.h]||0)).map(x=>`<section class="card" id="t${x.id}">${test(x)}</section>`).join('')}<div class="end" id="end">${tson(w)}</div>`}
+  side()}
+function upd(x,f){const e=document.getElementById('x'+x.id);if(e){e.className=sn(x);e.innerHTML=ic(x);const b=f&&e.querySelector(f);if(b)b.focus({preventScroll:true})}
+  const h=$('#h'+x.t);if(h)h.innerHTML=hep(x.w.h,x.t);side();save()}
+function go(v){S.view=v;acik.clear();if(v==='tekrar')tekrar=all.filter(tekrarMi);save();render();scrollTo(0,0);
+  const c=$('#nav [aria-current]');if(c){c.focus({preventScroll:true});if(innerWidth<=820)$('#nav').scrollLeft=c.offsetLeft-$('#nav').offsetLeft-16}}
+let armed;function disarm(){clearTimeout(armed);armed=0;$('#wipe').textContent='Tüm ilerlemeyi sil'}
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;if(b.id!=='wipe'&&armed)disarm();
+  if(d.view)go(d.view);
+  else if(d.ac){const x=X[d.ac];acik.has(x.id)?acik.delete(x.id):acik.add(x.id);upd(x,x.t==='a'?'.yuz':'.oy button')}
+  else if(d.oy){const x=X[d.oy];if(S.oy[x.id]===d.o)delete S.oy[x.id];else{S.oy[x.id]=d.o;
+      if(d.o==='b'&&S.view==='tekrar'){if(S.ts[x.id]!==x.i)delete S.ts[x.id];tekrar=tekrar.filter(y=>y!==x);acik.delete(x.id);save();render();$('#main').focus({preventScroll:true});return}}
+    upd(x,`[data-o=${d.o}]`)}
+  else if(d.hep){const L=of(d.hep,d.t),k=L.every(x=>acik.has(x.id));L.forEach(x=>{k?acik.delete(x.id):acik.add(x.id);const el=document.getElementById('x'+x.id);el.innerHTML=ic(x)});$('#h'+d.t).innerHTML=hep(d.hep,d.t);$('#h'+d.t+' button').focus({preventScroll:true})}
+  else if(d.ts){const x=X[d.ts];if(S.ts[x.id]!==undefined)return;S.ts[x.id]=+d.i;document.getElementById('t'+x.id).innerHTML=test(x);$('#end').innerHTML=tson(x.w);side();save()}
+  else if(d.reset){of(d.reset,'a').forEach(x=>delete S.ts[x.id]);S.tur[d.reset]=(S.tur[d.reset]||0)+1;save();render();const t=document.querySelector('.hint');t.previousElementSibling.scrollIntoView();const o=$('[data-ts]');if(o)o.focus({preventScroll:true})}
+  else if(b.id==='theme'){S.theme=isDark()?'light':'dark';theme();save();side()}
+  else if(b.id==='wipe'){if(!armed){b.textContent='Emin misin? Bütün işaretlerin silinecek';armed=setTimeout(disarm,5000)}else{disarm();const t=S.theme,o=S.on;S=fresh();S.theme=t;S.on=o;acik.clear();tekrar=[];save();render()}}});
+document.addEventListener('change',e=>{if(e.target.name==='on'){S.on=e.target.value;all.forEach(x=>x.t==='a'&&acik.delete(x.id));save();render();$('[name=on]:checked').focus()}});
+const mq=matchMedia('(prefers-color-scheme:dark)');function isDark(){return S.theme?S.theme==='dark':mq.matches}function theme(){if(S.theme)document.documentElement.dataset.theme=S.theme}
+theme();if(S.view==='tekrar')tekrar=all.filter(tekrarMi);render();
+</script></body></html>

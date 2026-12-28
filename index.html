@@ -1,0 +1,425 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#101a30">
+  <meta name="description" content="Bilgisayar Programcılığı ders notları ve örnek test soruları. PDF notlarına ve testlere hızlıca ulaş.">
+  <meta name="color-scheme" content="light dark">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="google-analytics-id" content="G-DJ2PEE7QQP">
+  <link rel="canonical" href="https://nuriibyrm.github.io/bilProg/">
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="tr_TR">
+  <meta property="og:site_name" content="BAYRAM DIGITAL">
+  <meta property="og:title" content="Bilgisayar Programcılığı | Ders Notları ve Örnek Sorular">
+  <meta property="og:description" content="Yarıyıllara göre düzenlenmiş ders notları ve örnek test soruları.">
+  <meta property="og:url" content="https://nuriibyrm.github.io/bilProg/">
+  <meta property="og:image" content="https://nuriibyrm.github.io/bilProg/share-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Bilgisayar Programcılığı | BAYRAM DIGITAL">
+  <meta name="twitter:description" content="Ders notları ve örnek test soruları.">
+  <meta name="twitter:image" content="https://nuriibyrm.github.io/bilProg/share-card.png">
+  <title>Bilgisayar Programcılığı | Ders Notları ve Örnek Sorular</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="./" aria-label="BAYRAM DIGITAL ana sayfa">
+        <span class="brand-mark" aria-hidden="true"><img src="./favicon.svg" alt=""></span>
+        <span class="brand-copy">
+          <strong>BAYRAM DIGITAL</strong>
+          <span class="brand-title" id="brandTitle">Bilgisayar Programcılığı</span>
+          <small id="brandDescription">Ders Notları · Örnek Sorular</small>
+        </span>
+      </a>
+      <nav class="nav" aria-label="Ana menü">
+        <a class="nav-link" id="catalogNavLink" href="#dersler">Dersler</a>
+        <a class="nav-link" id="adminHomeLink" href="./" hidden>Siteyi görüntüle</a>
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Koyu temaya geç" title="Temayı değiştir">☾</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap" id="publicMain">
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="eyebrow-dot"></span>Bilgisayar Programcılığı kaynak merkezi</div>
+        <h1>Kodla, öğren.<br><span>Bir sonraki adımına</span> hazırlan.</h1>
+        <p>Ders notları ve etkileşimli örnek testler; yarıyıllara göre düzenli, aradığında kolayca ulaşabileceğin tek bir yerde.</p>
+        <div class="hero-actions">
+          <a class="hero-cta" href="#dersler">Kaynakları keşfet <span aria-hidden="true">↗</span></a>
+          <span class="hero-caption">PDF notları · İnteraktif testler</span>
+        </div>
+        <div class="hero-meta" aria-label="Katalog özeti">
+          <span class="hero-stat"><strong id="heroNoteCount">0</strong><small>PDF notu</small></span>
+          <span class="hero-stat"><strong id="heroTestCount">0</strong><small>örnek test</small></span>
+          <span class="hero-stat"><strong id="heroCourseCount">0</strong><small>yarıyıl</small></span>
+        </div>
+      </div>
+      <div class="hero-chip" aria-hidden="true"><span>01</span><strong>&lt; code /&gt;</strong><i></i></div>
+    </section>
+
+    <section class="section" id="dersler" aria-labelledby="catalogHeading">
+      <div class="section-heading">
+        <div>
+          <span class="section-kicker">DİJİTAL KÜTÜPHANE</span>
+          <h2 id="catalogHeading">Ders kaynakları</h2>
+          <p id="catalogDescription">Notlar ve örnek testler, aradığını kolayca bulman için ayrı sekmelerde.</p>
+        </div>
+      </div>
+      <div class="catalog-toolbar">
+        <div class="catalog-tabs" role="tablist" aria-label="İçerik türü">
+          <button class="catalog-tab" id="notesTab" type="button" role="tab" aria-selected="true" aria-controls="catalogPanel" tabindex="0" data-catalog-type="note">
+            <span class="tab-icon" aria-hidden="true">PDF</span><span>Ders Notları</span><span class="tab-count" id="notesCount">0</span>
+          </button>
+          <button class="catalog-tab" id="testsTab" type="button" role="tab" aria-selected="false" aria-controls="catalogPanel" tabindex="-1" data-catalog-type="test">
+            <span class="tab-icon" aria-hidden="true">TEST</span><span>Örnek Test Soruları</span><span class="tab-count" id="testsCount">0</span>
+          </button>
+        </div>
+        <div class="catalog-tools">
+          <div class="search-wrap">
+            <span class="search-icon" aria-hidden="true">⌕</span>
+            <input class="search" id="catalogSearch" type="search" placeholder="Yarıyıl veya not ara" aria-label="Yarıyıl ve ders notlarında ara">
+            <button class="search-clear" id="clearSearch" type="button" aria-label="Aramayı temizle" title="Aramayı temizle" hidden>×</button>
+          </div>
+        </div>
+      </div>
+      <p class="catalog-summary" id="catalogSummary" aria-live="polite"></p>
+      <div class="catalog" id="catalogPanel" role="tabpanel" aria-labelledby="notesTab" aria-live="polite"></div>
+      <p class="status" id="catalogStatus" role="status"></p>
+    </section>
+  </main>
+
+  <main class="wrap admin-workspace" id="adminPanel" hidden>
+    <section class="admin-welcome glass-panel" id="overview">
+      <div>
+        <span class="section-kicker">İÇERİK YÖNETİMİ</span>
+        <h1>Yönetim paneli</h1>
+        <p>Derslerini ve materyallerini düzenle; yayımlamak için kataloğu indirip GitHub deposundaki dosyayla değiştir.</p>
+      </div>
+      <div class="admin-welcome-actions">
+        <a class="button secondary" href="https://analytics.google.com/analytics/web/" target="_blank" rel="noopener noreferrer">GA4 raporları ↗</a>
+        <button class="button secondary" id="importButton" type="button">JSON içe aktar</button>
+        <button class="button" id="exportButton" type="button">Kataloğu indir</button>
+        <input class="hidden-input" id="importFile" type="file" accept=".json,application/json">
+      </div>
+    </section>
+
+    <div class="admin-security-note" role="note"><strong>Önemli:</strong> Bu paneli herkes <code>?admin=1</code> ekleyerek açabilir. Değişiklikler yalnızca bu tarayıcıda taslak olarak tutulur; siteye uygulanmaz. Yayımlamak için indirilen <code>catalog.json</code> dosyasını depoya yükle.</div>
+
+    <section class="admin-dashboard" aria-label="Katalog özeti">
+      <article class="admin-stat"><span class="admin-stat-icon" aria-hidden="true">⌘</span><div><strong id="adminCourseCount">0</strong><span>yarıyıl kategorisi</span></div></article>
+      <article class="admin-stat"><span class="admin-stat-icon" aria-hidden="true">PDF</span><div><strong id="adminNoteCount">0</strong><span>ders notu</span></div></article>
+      <article class="admin-stat"><span class="admin-stat-icon" aria-hidden="true">✓</span><div><strong id="adminTestCount">0</strong><span>örnek test</span></div></article>
+    </section>
+
+    <div class="admin-steps" aria-label="Yayınlama adımları">
+      <a class="admin-step" href="#courseForm"><span class="admin-step-number">1</span><span>Yarıyıl ekle veya sırala</span></a>
+      <a class="admin-step" href="#resourceForm"><span class="admin-step-number">2</span><span>PDF veya test bağla</span></a>
+      <a class="admin-step" href="#exportButton"><span class="admin-step-number">3</span><span>JSON’u indirip yayımla</span></a>
+    </div>
+
+    <section class="admin-grid admin-editor" aria-label="Katalog düzenleme">
+      <form class="admin-box" id="courseForm">
+        <div class="admin-box-heading"><span class="admin-box-number">01</span><div><h2 id="courseFormHeading">Yarıyıl oluştur</h2><p>Dersleri dönemlere göre gruplandır.</p></div></div>
+        <div class="field">
+          <label for="courseTitle">Yarıyıl adı</label>
+          <input id="courseTitle" list="semesterSuggestions" maxlength="90" placeholder="Örn. 1. Yarıyıl" required>
+          <datalist id="semesterSuggestions"><option value="1. Yarıyıl"><option value="2. Yarıyıl"><option value="3. Yarıyıl"><option value="4. Yarıyıl"><option value="5. Yarıyıl"><option value="6. Yarıyıl"><option value="7. Yarıyıl"><option value="8. Yarıyıl"></datalist>
+        </div>
+        <div class="field"><label for="courseDescription">Kısa açıklama <span class="optional-label">(isteğe bağlı)</span></label><textarea id="courseDescription" maxlength="180" placeholder="Bu yarıyıldaki dersler hakkında"></textarea></div>
+        <div class="form-actions">
+          <button class="button" id="saveCourseButton" type="submit">Yarıyılı ekle</button>
+          <button class="button secondary" id="cancelCourseEdit" type="button" hidden>Vazgeç</button>
+        </div>
+      </form>
+
+      <form class="admin-box" id="resourceForm">
+        <div class="admin-box-heading"><span class="admin-box-number">02</span><div><h2 id="resourceFormHeading">Materyal ekle</h2><p>Depoya yüklediğin dosyanın yolunu gir.</p></div></div>
+        <div class="field"><label for="resourceCourse">Yarıyıl</label><select id="resourceCourse" required><option value="">Önce yarıyıl oluştur</option></select></div>
+        <div class="field"><label for="resourceTitle">Görünen başlık</label><input id="resourceTitle" maxlength="120" placeholder="Örn. Programlama Temelleri" required></div>
+        <div class="field">
+          <label for="resourceType">Materyal türü</label>
+          <select id="resourceType"><option value="note">Ders notu · PDF</option><option value="test">Örnek test · HTML</option><option value="link">Diğer bağlantı</option></select>
+        </div>
+        <div class="field"><label for="resourceUrl">Dosya yolu veya web adresi</label><input id="resourceUrl" maxlength="500" placeholder="ders_notlari/1/not.pdf" required><small id="resourceUrlHelp">Depo köküne göreli yol veya https:// adresi.</small></div>
+        <div class="form-actions">
+          <button class="button" id="saveResourceButton" type="submit">Materyali ekle</button>
+          <button class="button secondary" id="cancelResourceEdit" type="button" hidden>Vazgeç</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="admin-catalog-section" id="catalogEditor">
+      <div class="admin-list-toolbar">
+        <div><span class="section-kicker">KATALOG</span><h2>Yarıyıllar ve materyaller</h2><p>Sıralamak için okları; düzenlemek veya kaldırmak için işlem düğmelerini kullan.</p></div>
+        <input class="admin-search" id="adminSearch" type="search" placeholder="Katalogda ara" aria-label="Katalogda ara">
+      </div>
+      <div class="admin-list" id="adminList"></div>
+      <p class="status" id="adminStatus" role="status" aria-live="polite"></p>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <span>© <span id="year"></span> <strong>BAYRAM DIGITAL</strong> · Nuri BAYRAM</span>
+      <span>Bilgisayar Programcılığı Ders Notları</span>
+    </div>
+    <p class="privacy-notice" id="privacyNotice">Ziyaret ve materyal tıklama istatistikleri Google Analytics ile ölçülür. Google verileri kendi hizmet koşulları ve gizlilik politikası kapsamında işler.</p>
+  </footer>
+
+  <script>
+    const isAdminMode = new URLSearchParams(window.location.search).get("admin") === "1";
+    if (isAdminMode) {
+      document.querySelector("#publicMain").hidden = true;
+      document.querySelector("#adminPanel").hidden = false;
+      document.querySelector("#catalogNavLink").hidden = true;
+      document.querySelector("#adminHomeLink").hidden = false;
+      document.querySelector("#brandTitle").textContent = "İçerik yönetimi";
+      document.querySelector("#brandDescription").textContent = "Katalog taslağı";
+      document.querySelector("#privacyNotice").hidden = true;
+      document.title = "Yönetim Paneli | BAYRAM DIGITAL";
+      const adminScript = document.createElement("script");
+      adminScript.src = "./admin.js";
+      adminScript.onerror = () => {
+        const status = document.querySelector("#adminStatus");
+        status.textContent = "Yönetim aracı yüklenemedi. Sayfayı yenileyip tekrar dene.";
+        status.classList.add("error");
+      };
+      document.body.append(adminScript);
+    }
+
+    const catalogElement = document.querySelector("#catalogPanel");
+    const catalogSearch = document.querySelector("#catalogSearch");
+    const catalogTabs = [...document.querySelectorAll(".catalog-tab")];
+    let catalogData = { courses: [] };
+    let activeCatalogType = "note";
+
+    function safeResourceUrl(value) {
+      const parsed = new URL(value, document.baseURI);
+      if (!["http:", "https:"].includes(parsed.protocol)) throw new Error("Kaynak bağlantısı geçerli değil.");
+      return parsed;
+    }
+
+    function resourceTypeLabel(type) {
+      return { note: "PDF DERS NOTU", test: "ÖRNEK TEST SORULARI", link: "BAĞLANTI" }[type] || "KAYNAK";
+    }
+
+    function resourceTypeIcon(type) {
+      return { note: "PDF", test: "TEST", link: "↗" }[type] || "↗";
+    }
+
+    function resourcesForTab(course) {
+      return activeCatalogType === "test"
+        ? course.resources.filter(resource => resource.type === "test")
+        : course.resources.filter(resource => resource.type !== "test");
+    }
+
+    function renderCatalog() {
+      const query = catalogSearch.value.trim().toLocaleLowerCase("tr");
+      const notes = catalogData.courses.reduce((total, course) => total + course.resources.filter(item => item.type !== "test").length, 0);
+      const tests = catalogData.courses.reduce((total, course) => total + course.resources.filter(item => item.type === "test").length, 0);
+      document.querySelector("#notesCount").textContent = notes;
+      document.querySelector("#testsCount").textContent = tests;
+      document.querySelector("#heroNoteCount").textContent = notes;
+      document.querySelector("#heroTestCount").textContent = tests;
+      document.querySelector("#heroCourseCount").textContent = catalogData.courses.length;
+      catalogTabs.forEach(tab => {
+        const selected = tab.dataset.catalogType === activeCatalogType;
+        tab.setAttribute("aria-selected", String(selected));
+        tab.tabIndex = selected ? 0 : -1;
+      });
+      catalogElement.setAttribute("aria-labelledby", activeCatalogType === "test" ? "testsTab" : "notesTab");
+      catalogSearch.placeholder = activeCatalogType === "test" ? "Yarıyıl veya test ara" : "Yarıyıl veya not ara";
+      catalogSearch.setAttribute("aria-label", activeCatalogType === "test" ? "Yarıyıl ve örnek test sorularında ara" : "Yarıyıl ve ders notlarında ara");
+      document.querySelector("#catalogDescription").textContent = activeCatalogType === "test"
+        ? "Yarıyıl kategorilerine göre gruplanmış örnek test sorularını keşfet."
+        : "Yarıyıl kategorilerine göre gruplanmış PDF notlarını keşfet.";
+      document.querySelector("#clearSearch").hidden = !catalogSearch.value;
+      catalogElement.replaceChildren();
+
+      const visibleCourses = catalogData.courses.map((course, index) => {
+        const resources = resourcesForTab(course);
+        const matchesCourse = `${course.name} ${course.description}`.toLocaleLowerCase("tr").includes(query);
+        const matches = !query || matchesCourse
+          ? resources
+          : resources.filter(item => item.title.toLocaleLowerCase("tr").includes(query));
+        return { course, index, resources: matches };
+      }).filter(item => item.resources.length);
+      const resultCount = visibleCourses.reduce((total, item) => total + item.resources.length, 0);
+      document.querySelector("#catalogSummary").textContent = query
+        ? `${resultCount} sonuç · ${visibleCourses.length} yarıyıl`
+        : `${catalogData.courses.length} yarıyıl · ${activeCatalogType === "test" ? tests : notes} kaynak`;
+
+      if (!visibleCourses.length) {
+        const empty = document.createElement("div");
+        empty.className = "empty catalog-empty";
+        empty.textContent = query ? "Aramana uygun kaynak bulunamadı." : "Bu sekmede henüz kaynak yok.";
+        catalogElement.append(empty);
+        return;
+      }
+
+      visibleCourses.forEach(({ course, index, resources }, cardIndex) => {
+        const card = document.createElement("article");
+        card.className = "course-card";
+        card.style.animationDelay = `${Math.min(cardIndex * 45, 180)}ms`;
+        const heading = document.createElement("div");
+        heading.className = "course-title-row";
+        const icon = document.createElement("span");
+        icon.className = "course-icon";
+        icon.setAttribute("aria-hidden", "true");
+        icon.textContent = String(index + 1).padStart(2, "0");
+        const titleWrap = document.createElement("div");
+        titleWrap.className = "course-title";
+        const title = document.createElement("h3");
+        title.textContent = course.name;
+        const count = document.createElement("span");
+        count.className = "course-resource-count";
+        count.textContent = `${resources.length} ${activeCatalogType === "test" ? "test" : "not"}`;
+        titleWrap.append(title, count);
+        if (course.description) {
+          const description = document.createElement("p");
+          description.className = "course-description";
+          description.textContent = course.description;
+          titleWrap.append(description);
+        }
+        heading.append(icon, titleWrap);
+        const list = document.createElement("div");
+        list.className = "resource-list";
+        resources.forEach(resource => {
+          const target = safeResourceUrl(resource.url);
+          const anchor = document.createElement("a");
+          anchor.className = "resource-link";
+          anchor.href = target.href;
+          anchor.target = "_blank";
+          anchor.rel = "noopener noreferrer";
+          anchor.dataset.resourceId = resource.id;
+          anchor.dataset.resourceType = resource.type;
+          anchor.dataset.resourceTitle = resource.title;
+          anchor.dataset.courseName = course.name;
+          anchor.dataset.resourcePath = `${target.origin}${target.pathname}`;
+          const resourceIcon = document.createElement("span");
+          resourceIcon.className = "resource-icon";
+          resourceIcon.textContent = resourceTypeIcon(resource.type);
+          const label = document.createElement("span");
+          label.className = "resource-label";
+          const resourceTitle = document.createElement("strong");
+          resourceTitle.textContent = resource.title;
+          const type = document.createElement("small");
+          type.textContent = resourceTypeLabel(resource.type);
+          label.append(resourceTitle, type);
+          const arrow = document.createElement("span");
+          arrow.className = "resource-arrow";
+          arrow.setAttribute("aria-hidden", "true");
+          arrow.textContent = "↗";
+          anchor.append(resourceIcon, label, arrow);
+          list.append(anchor);
+        });
+        card.append(heading, list);
+        catalogElement.append(card);
+      });
+    }
+
+    catalogTabs.forEach(tab => {
+      tab.addEventListener("click", () => {
+        activeCatalogType = tab.dataset.catalogType;
+        renderCatalog();
+      });
+      tab.addEventListener("keydown", event => {
+        if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+        event.preventDefault();
+        const nextTab = catalogTabs.find(item => item !== tab);
+        nextTab.focus();
+        nextTab.click();
+      });
+    });
+    catalogSearch.addEventListener("input", renderCatalog);
+    document.querySelector("#clearSearch").addEventListener("click", () => {
+      catalogSearch.value = "";
+      renderCatalog();
+      catalogSearch.focus();
+    });
+    catalogElement.addEventListener("click", event => {
+      const anchor = event.target.closest("a[data-resource-id]");
+      if (!anchor || typeof window.gtag !== "function") return;
+      window.gtag("event", "select_content", {
+        content_type: anchor.dataset.resourceType,
+        item_id: anchor.dataset.resourceId,
+        resource_title: anchor.dataset.resourceTitle,
+        course_name: anchor.dataset.courseName,
+        resource_type: anchor.dataset.resourceType,
+        resource_path: anchor.dataset.resourcePath
+      });
+    });
+
+    const measurementId = document.querySelector('meta[name="google-analytics-id"]').content.trim();
+    if (!isAdminMode && /^G-[A-Z0-9]+$/i.test(measurementId)) {
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = window.gtag || function gtag() { window.dataLayer.push(arguments); };
+      window.gtag("js", new Date());
+      window.gtag("config", measurementId, {
+        send_page_view: false,
+        allow_google_signals: false,
+        allow_ad_personalization_signals: false
+      });
+      window.gtag("event", "page_view", {
+        page_title: document.title,
+        page_location: `${window.location.origin}${window.location.pathname}`,
+        page_referrer: document.referrer ? new URL(document.referrer).origin : ""
+      });
+      const analyticsScript = document.createElement("script");
+      analyticsScript.async = true;
+      analyticsScript.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(measurementId)}`;
+      analyticsScript.onerror = () => console.warn("Google Analytics etiketi yüklenemedi.");
+      document.head.append(analyticsScript);
+    }
+
+    const themeToggle = document.querySelector("#themeToggle");
+    function updateThemeButton() {
+      const dark = document.documentElement.dataset.theme === "dark";
+      themeToggle.textContent = dark ? "☀" : "☾";
+      themeToggle.setAttribute("aria-label", dark ? "Açık temaya geç" : "Koyu temaya geç");
+    }
+    try {
+      const savedTheme = localStorage.getItem("bilgisayar-programciligi-theme");
+      if (savedTheme === "light" || savedTheme === "dark") document.documentElement.dataset.theme = savedTheme;
+    } catch (error) {
+      console.warn("Tema tercihi okunamadı.", error);
+    }
+    updateThemeButton();
+    themeToggle.addEventListener("click", () => {
+      document.documentElement.dataset.theme = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+      try {
+        localStorage.setItem("bilgisayar-programciligi-theme", document.documentElement.dataset.theme);
+      } catch (error) {
+        console.warn("Tema tercihi kaydedilemedi.", error);
+      }
+      updateThemeButton();
+    });
+
+    if (!isAdminMode) {
+      fetch("./catalog.json", { cache: "no-store" })
+        .then(response => {
+          if (!response.ok) throw new Error(`Katalog yüklenemedi (${response.status}).`);
+          return response.json();
+        })
+        .then(data => {
+          if (!data || !Array.isArray(data.courses)) throw new Error("catalog.json biçimi geçersiz.");
+          catalogData = data;
+          renderCatalog();
+        })
+        .catch(error => {
+          document.querySelector("#catalogStatus").textContent = error.message;
+          document.querySelector("#catalogStatus").classList.add("error");
+        });
+    }
+    document.querySelector("#year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>

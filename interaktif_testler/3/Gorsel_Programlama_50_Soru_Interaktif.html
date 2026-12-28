@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Görsel Programlama (Visual Basic 6.0) - 50 İnteraktif Tanım Sorusu</title>
+<style>
+  :root {
+    --bg: #f4f7fb;
+    --card: #ffffff;
+    --navy: #1b365d;
+    --blue: #2b6cb0;
+    --blue-light: #ebf4ff;
+    --text: #1e293b;
+    --muted: #64748b;
+    --border: #cbd5e1;
+    --ok: #15803d;
+    --ok-bg: #dcfce7;
+    --err: #b91c1c;
+    --err-bg: #fee2e2;
+    --easy: #0f766e;
+    --easy-bg: #ccfbf1;
+    --hard: #9a3412;
+    --hard-bg: #ffedd5;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.55;
+  }
+  header {
+    background: linear-gradient(135deg, var(--navy), var(--blue));
+    color: #fff;
+    padding: 28px 20px;
+    text-align: center;
+    box-shadow: 0 4px 14px rgba(27,54,93,0.18);
+  }
+  header h1 { margin: 0 0 6px; font-size: 1.8rem; letter-spacing: 0.3px; }
+  header p { margin: 0; opacity: 0.92; font-size: 0.98rem; }
+  .toolbar {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: #fff;
+    border-bottom: 1px solid var(--border);
+    padding: 12px 20px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: 0 2px 6px rgba(15,23,42,0.06);
+  }
+  .stats {
+    display: flex;
+    gap: 14px;
+    font-size: 0.92rem;
+    font-weight: 600;
+    color: var(--navy);
+  }
+  .stats span.ok { color: var(--ok); }
+  .stats span.err { color: var(--err); }
+  .filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  button.btn {
+    border: 1px solid var(--border);
+    background: #fff;
+    color: var(--navy);
+    padding: 6px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 0.86rem;
+    font-weight: 600;
+    transition: all 0.15s ease;
+  }
+  button.btn:hover { background: var(--blue-light); border-color: var(--blue); }
+  button.btn.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+  button.btn.primary { background: var(--blue); color: #fff; border-color: var(--blue); }
+  button.btn.primary:hover { background: var(--navy); }
+  main {
+    max-width: 960px;
+    margin: 24px auto 40px;
+    padding: 0 16px;
+  }
+  .section-title {
+    margin: 28px 0 14px;
+    padding: 10px 16px;
+    background: #e2e8f0;
+    border-left: 5px solid var(--navy);
+    border-radius: 4px;
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--navy);
+  }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 18px 20px;
+    margin-bottom: 16px;
+    box-shadow: 0 2px 6px rgba(15,23,42,0.04);
+  }
+  .card-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+    flex-wrap: wrap;
+  }
+  .q-num {
+    font-weight: 700;
+    color: var(--navy);
+    font-size: 0.95rem;
+  }
+  .badges { display: flex; gap: 6px; }
+  .badge {
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 999px;
+    text-transform: uppercase;
+  }
+  .badge.easy { background: var(--easy-bg); color: var(--easy); }
+  .badge.hard { background: var(--hard-bg); color: var(--hard); }
+  .badge.type { background: var(--blue-light); color: var(--blue); }
+  .q-text {
+    font-size: 1.03rem;
+    font-weight: 600;
+    margin: 0 0 12px;
+  }
+  .options {
+    display: grid;
+    gap: 8px;
+  }
+  .opt {
+    text-align: left;
+    padding: 10px 14px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: #f8fafc;
+    cursor: pointer;
+    font-size: 0.95rem;
+    color: var(--text);
+    transition: all 0.15s ease;
+  }
+  .opt:hover:not(:disabled) {
+    background: var(--blue-light);
+    border-color: var(--blue);
+  }
+  .opt.correct {
+    background: var(--ok-bg);
+    border-color: var(--ok);
+    color: #14532d;
+    font-weight: 600;
+  }
+  .opt.wrong {
+    background: var(--err-bg);
+    border-color: var(--err);
+    color: #7f1d1d;
+  }
+  .opt:disabled { cursor: default; }
+  .feedback {
+    margin-top: 10px;
+    padding: 10px 12px;
+    border-radius: 6px;
+    font-size: 0.92rem;
+    display: none;
+  }
+  .feedback.show { display: block; }
+  .feedback.ok { background: var(--ok-bg); color: #14532d; border-left: 4px solid var(--ok); }
+  .feedback.err { background: var(--err-bg); color: #7f1d1d; border-left: 4px solid var(--err); }
+  .classic-area {
+    width: 100%;
+    min-height: 70px;
+    padding: 10px 12px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 0.95rem;
+    resize: vertical;
+    margin-bottom: 10px;
+  }
+  .classic-ans {
+    display: none;
+    margin-top: 10px;
+    padding: 12px 14px;
+    background: var(--blue-light);
+    border-left: 4px solid var(--blue);
+    border-radius: 6px;
+    font-size: 0.94rem;
+  }
+  .classic-ans.show { display: block; }
+  .self-check {
+    margin-top: 8px;
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  footer {
+    text-align: center;
+    padding: 20px;
+    color: #94a3b8;
+    font-size: 0.88rem;
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>Görsel Programlama (Visual Basic 6.0) — İnteraktif Tanım Sınavı</h1>
+  <p>Ders notlarından derlenmiş 35 Çoktan Seçmeli Test + 15 Klasik (Açık Uçlu) Toplam 50 Soru</p>
+</header>
+
+<div class="toolbar">
+  <div class="stats">
+    <span id="stat-total">Toplam: 50</span>
+    <span id="stat-answered">Çözülen: 0</span>
+    <span class="ok" id="stat-ok">Doğru: 0</span>
+    <span class="err" id="stat-err">Yanlış: 0</span>
+  </div>
+  <div class="filters">
+    <button class="btn active" data-filter="all">Tümü (50)</button>
+    <button class="btn" data-filter="test">Test (35)</button>
+    <button class="btn" data-filter="classic">Klasik (15)</button>
+    <button class="btn" data-filter="easy">Kolay</button>
+    <button class="btn" data-filter="hard">Zor</button>
+    <button class="btn primary" id="reset-btn">Sıfırla</button>
+  </div>
+</div>
+
+<main>
+  <div class="section-title" id="title-test">Bölüm 1: Çoktan Seçmeli Test Soruları (1 - 35)</div>
+  <div id="test-container"></div>
+
+  <div class="section-title" id="title-classic">Bölüm 2: Klasik / Açık Uçlu Tanım Soruları (36 - 50)</div>
+  <div id="classic-container"></div>
+</main>
+
+<footer>Nuri BAYRAM • Görsel Programlama Ders Notları İnteraktif Çalışma Seti</footer>
+
+<script>
+const testQuestions = [
+  {n:1, d:"easy", q:"Visual Basic'te Data Kontrolü ile oluşturulan Microsoft Access veritabanı dosyasının uzantısı nedir?", opts:[".db", ".mdb", ".sql", ".vb"], ans:1, exp:"Visual Basic 6.0 Data Kontrolü ile oluşturulan Microsoft Access veritabanı dosyasının uzantısı .mdb'dir."},
+  {n:2, d:"easy", q:"Üzerine nesnelerin (buton, label, textbox vb.) yerleştirildiği çalışma alanına ve formun yüzeyine ne ad verilir?", opts:["Module", "Canvas", "Grid", "Toolbar"], ans:1, exp:"Form üzerine nesnelerin yerleştirildiği yüzeye Canvas adı verilir."},
+  {n:3, d:"easy", q:"Formun veya form üzerine yerleştirilen nesnelerin ekranda görünen başlığını/etiket adını değiştirmek için hangi özellik kullanılır?", opts:["Name", "BackColor", "Caption", "FontName"], ans:2, exp:"Caption özelliği, form veya nesnenin ekranda görünen etiket/başlık metnini değiştirir."},
+  {n:4, d:"easy", q:"Formun veya bir nesnenin arka plan rengini değiştirmek için kullanılan özellik hangisidir?", opts:["ForeColor", "BackColor", "ColorFill", "BgStyle"], ans:1, exp:"BackColor özelliği formun veya nesnenin arka plan rengini değiştirir."},
+  {n:5, d:"easy", q:"Visual Basic'te ekrana uyarı/bilgi mesajı penceresi çıkarmak ve değişken değerlerini görüntülemek için hangi komut kullanılır?", opts:["InputBox", "Print", "MsgBox", "Show"], ans:2, exp:"MsgBox ekrana uyarı/bilgi mesajı penceresi çıkarır ve değişken değerlerini gösterir."},
+  {n:6, d:"easy", q:"Yanına yazıldığı komut satırını pasif (yorum satırı) haline getirerek kod içine açıklama eklemek için kullanılan deyim hangisidir?", opts:["End", "Rem", "Dim", "Val"], ans:1, exp:"Rem (Remark) ve tek tırnak (') işareti satırı yorum satırı (inaktif) haline getirir."},
+  {n:7, d:"easy", q:"Visual Basic'te formlar arası geçiş yapmak ve hedef formu ekranda görüntülemek için hangi komut kullanılır?", opts:["Load", "Open", "Show", "Display"], ans:2, exp:"Show komutu (ör. Form2.Show) hedef formu ekranda görüntülemek için kullanılır."},
+  {n:8, d:"easy", q:"Çalışan Visual Basic programını tamamen sonlandırıp kapatan komut hangisidir?", opts:["Exit", "Close", "Stop", "End"], ans:3, exp:"End komutu çalışan Visual Basic programını tamamen sonlandırır ve kapatır."},
+  {n:9, d:"easy", q:"Form üzerindeki imlecin veya yazdırılacak elemanın yatay ve dikey koordinat değerlerini belirten özellikler hangileridir?", opts:["Top / Left", "CurrentX / CurrentY", "Width / Height", "Row / Col"], ans:1, exp:"CurrentX ve CurrentY form üzerindeki yatay ve dikey koordinat değerlerini tutar."},
+  {n:10, d:"easy", q:"TextBox veya InputBox aracılığıyla kullanıcıdan alınan tüm veriler varsayılan olarak hangi veri tipindedir?", opts:["Integer", "Boolean", "String", "Byte"], ans:2, exp:"TextBox ve InputBox üzerinden alınan tüm veriler varsayılan olarak String (Metin) tipindedir."},
+  {n:11, d:"easy", q:"Metin formatında girilen sayısal karakterleri gerçek sayısal değere (Numeric) dönüştüren komut hangisidir?", opts:["Str()", "Val()", "Int()", "Num()"], ans:1, exp:"Val() fonksiyonu metin formatındaki sayısal karakterleri gerçek sayısal değere çevirir."},
+  {n:12, d:"easy", q:"Kullanıcıdan dışarıdan veri/bilgi girişi almak için kullanılan diyalog penceresi deyimi hangisidir?", opts:["MsgBox", "TextBox", "InputBox", "CommonDialog"], ans:2, exp:"InputBox kullanıcıdan dışarıdan bilgi girişi almak için kullanılan diyalog penceresidir."},
+  {n:13, d:"easy", q:"Visual Basic'te değişken tanımlamak için kullanılan temel anahtar kelime (deyim) hangisidir?", opts:["Var", "Let", "Dim", "Set"], ans:2, exp:"Visual Basic ortamında değişken tanımlaması Dim deyimi ile yapılır."},
+  {n:14, d:"easy", q:"Uygulama içerisinde menü oluşturmak için hangi araç kullanılır?", opts:["ToolBox", "Menu Editor", "Visual Data Manager", "Properties"], ans:1, exp:"Uygulama içerisinde menü oluşturmak için Menu Editor (Menü Düzenleyicisi) kullanılır."},
+  {n:15, d:"easy", q:"Bir TextBox nesnesine birden fazla satır girilebilmesi için hangi özelliğin True yapılması gerekir?", opts:["WordWrap", "ScrollBars", "MultiLine", "Locked"], ans:2, exp:"TextBox seçiliyken MultiLine özelliği True yapılırsa birden fazla satır girilebilir."},
+  {n:16, d:"easy", q:"ListBox veya ComboBox içerisindeki tüm elemanları tek seferde silmek için hangi metot kullanılır?", opts:["RemoveItem", "DeleteAll", "Clear", "Reset"], ans:2, exp:"Clear metodu (ör. List1.Clear) listedeki tüm elemanları siler."},
+  {n:17, d:"easy", q:"ListBox veya ComboBox'a yeni bir madde/veri eklemek için kullanılan metot hangisidir?", opts:["AddNew", "AddItem", "Insert", "Append"], ans:1, exp:"AddItem metodu listeye yeni bir eleman eklemek için kullanılır."},
+  {n:18, d:"easy", q:"ListBox veya ComboBox'tan seçilen belirli bir elemanı silmek için kullanılan metot hangisidir?", opts:["Delete", "Clear", "RemoveItem", "Erase"], ans:2, exp:"RemoveItem metodu seçilen bir elemanı listeden silmek için kullanılır."},
+  {n:19, d:"easy", q:"1 baytlık işaretsiz tam sayı veri tipi olan ve 0 ile 255 arasında değer alabilen tip hangisidir?", opts:["Integer", "Byte", "Long", "Boolean"], ans:1, exp:"Byte tipi 1 bayt yer kaplar ve 0 ile 255 arasında işaretsiz tam sayı değerleri alır."},
+  {n:20, d:"easy", q:"Visual Basic'te birden çok form oluşturulduğunda açılış formunu değiştirmek için hangi menü yolu izlenir?", opts:["File > New Project", "Project > Project Properties", "Tools > Options", "View > Object"], ans:1, exp:"Açılış formu Project menüsü içerisindeki Project Properties bölümünden değiştirilir."},
+  {n:21, d:"hard", q:"CheckBox (Onay Kutusu) nesnesinin Value özelliği hangi değeri aldığında 'Gri / Belirsiz (Grayed)' durumunu ifade eder?", opts:["0", "1", "2", "-1"], ans:2, exp:"CheckBox'ta 0: Seçili Değil, 1: Seçili, 2: Gri / Belirsiz (Grayed) anlamına gelir."},
+  {n:22, d:"hard", q:"OptionButton (Radyo Butonu) ile CheckBox arasındaki temel mantıksal fark aşağıdakilerden hangisidir?", opts:["OptionButton sayısal 0/1/2 değeri alır", "Bir grup OptionButton içinden aynı anda yalnızca tek bir seçenek seçilebilir", "CheckBox yalnızca bir kez tıklanabilir", "OptionButton'da Value özelliği yoktur"], ans:1, exp:"Bir grup OptionButton içerisinden aynı anda yalnızca tek bir seçenek seçilebilir ve Value özelliği True/False alır."},
+  {n:23, d:"hard", q:"MsgBox pencere tipinde 'Evet, Hayır, İptal' butonlarının görüntülenmesi ve yanına 'Ünlem işareti' ikonunun eklenmesi için toplam sayısal değer ne olmalıdır?", opts:["3 + 16 = 19", "3 + 32 = 35", "3 + 48 = 51", "4 + 64 = 68"], ans:2, exp:"Evet/Hayır/İptal = 3, Ünlem işareti ikonu = +48 olduğundan toplam değer 51 olur."},
+  {n:24, d:"hard", q:"MsgBox'ta varsayılan olarak 'üçüncü butonun' seçili gelmesi için pencere tipine hangi sayısal değer eklenir?", opts:["+0", "+128", "+256", "+512"], ans:3, exp:"MsgBox'ta +0 ilk butonu, +256 ikinci butonu, +512 ise üçüncü butonu varsayılan olarak seçili yapar."},
+  {n:25, d:"hard", q:"MsgBox butonlarının sayısal geri dönüş değerlerine göre 'Evet (Yes)' ve 'Hayır (No)' değerleri sırasıyla kaçtır?", opts:["4 ve 5", "5 ve 6", "6 ve 7", "1 ve 2"], ans:2, exp:"Geri dönüş değerleri: OK=1, Cancel=2, Abort=3, Retry=4, Ignore=5, Yes=6, No=7."},
+  {n:26, d:"hard", q:"CommonDialog denetiminde 'Yazdır (Print)' ve 'Yardım (Help)' diyalog kutularını açan Action değerleri sırasıyla hangileridir?", opts:["3 ve 4", "4 ve 5", "5 ve 6", "2 ve 6"], ans:2, exp:"CommonDialog Action değerleri: 1=Aç, 2=Kaydet, 3=Renk, 4=Font, 5=Yazdır, 6=Yardım."},
+  {n:27, d:"hard", q:"CommonDialog denetiminde İptal tuşuna basıldığında yakalanabilir bir hata oluşturulmasını sağlayan özellik hangisidir?", opts:["Flags = True", "CancelError = True", "OnError = True", "Action = 0"], ans:1, exp:"CancelError özelliği True yapıldığında İptal düğmesine basılması yakalanabilir bir hata üretir."},
+  {n:28, d:"hard", q:"8 baytlık ondalıklı sayı tipi olup ondalıklı kısmı dört basamaktan fazla olamayan veri tipi hangisidir?", opts:["Single", "Double", "Currency", "Decimal"], ans:2, exp:"Currency 8 baytlık ondalıklı sayı tipidir ve ondalık kısmı en fazla 4 basamak olabilir."},
+  {n:29, d:"hard", q:"14 bayt yer kaplayan ve sayıdaki bütün basamakların (digit) korunmasını sağlayan veri tipi hangisidir?", opts:["Long", "Double", "Currency", "Decimal"], ans:3, exp:"Decimal 14 baytlık veri tipidir ve sayıdaki bütün basamakları (digit) eksiksiz korur."},
+  {n:30, d:"hard", q:"4 baytlık Object (nesne) veri tipindeki değişkenlere değer/nesne ataması yapılırken hangi operatör kullanılır?", opts:["Dim", "Let", "Set", "Val"], ans:2, exp:"Object tipindeki değişkenlere atama yapılırken Set operatörü kullanılır."},
+  {n:31, d:"hard", q:"ScrollBar (Kaydırma Çubuğu) denetiminde çubuğun uçlarındaki oklarla değil, doğrudan gövdesine tıklanarak değerin artırılıp azaltılmasını sağlayan özellik hangisidir?", opts:["Value", "SmallChange", "LargeChange", "Max"], ans:2, exp:"SmallChange uçlardaki oklarla, LargeChange ise doğrudan çubuğun gövdesine tıklayarak değişim miktarını belirler."},
+  {n:32, d:"hard", q:"Veritabanı tablosunda kayıtlar arasında ileri giderken (MoveNext) en son kaydın geçilip geçilmediğini kontrol eden özellik hangisidir?", opts:["BOF", "EOF", "NoMatch", "RecordSource"], ans:1, exp:"EOF (End of File) en son kaydın geçilip geçilmediğini; BOF (Beginning of File) ise ilk kaydın öncesine gelinip gelinmediğini kontrol eder."},
+  {n:33, d:"hard", q:"Data nesnesinde Validate olayı tetiklendiğinde 'Action' parametresinin değeri 5 ise hangi işlem yapılmak üzeredir?", opts:["MoveLast (Son kayda gitme)", "AddNew (Yeni kayıt ekleme)", "Update (Kayıt güncelleme)", "Delete (Kayıt silme)"], ans:1, exp:"Action değerleri: 1=MoveFirst, 2=MovePrevious, 3=MoveNext, 4=MoveLast, 5=AddNew, 6=Update, 7=Delete, 8=Find."},
+  {n:34, d:"hard", q:"Veritabanı üzerinde Find veya Seek ile arama yapıldığında eşleşen kayıt BULUNAMADIYSA NoMatch özelliği hangi değeri döndürür?", opts:["False", "True", "0", "Null"], ans:1, exp:"Eşleşen bir kayıt yoksa NoMatch değeri True, kayıt bulunduysa False döner."},
+  {n:35, d:"hard", q:"Recordset üzerinde çok hızlı arama yapan ancak tabloda mutlaka açık/aktif bir Index (Dizin) tanımlanmış olmasını zorunlu kılan metot hangisidir?", opts:["FindFirst", "FindNext", "Seek", "Validate"], ans:2, exp:"Seek metodu açık bir Index yokken kullanılamaz (hata verir); Find metotlarında ise Index zorunlu değildir."}
+];
+
+const classicQuestions = [
+  {n:36, d:"easy", q:"Visual Basic'te Data Kontrolü (Data Control) ile veritabanı bağlantısı kurulurken kullanılan iki temel Properties özelliği nelerdir? Kısaca açıklayınız.", ans:"DatabaseName: Üç nokta (...) butonuna tıklanarak bağlanılacak .mdb veritabanı dosyasının seçildiği özelliktir. RecordSource: Bağlanan veritabanı içerisindeki hangi tablonun kullanılacağının seçildiği özelliktir."},
+  {n:37, d:"easy", q:"Olay güdümlü (Event-Driven) çalışma mantığını ders notlarınıza göre adım adım tanımlayınız.", ans:"Form üzerine bir nesne yerleştirilir → Nesneye çalıştırılmak istenen kodlar yazılır → Nesneye bir Event (olay: tek tıklama, çift tıklama, fareyle üzerine gelme vb.) tanımlanır → Kullanıcı bu olayı gerçekleştirdiğinde ilgili kod bloğu çalışır."},
+  {n:38, d:"easy", q:"Visual Basic'te 'Rem' deyimi ne işe yarar? Aynı işlevi gören sembol nedir?", ans:"Rem (Remark), yanına yazıldığı komut satırını derleyiciye iletmeyerek yorum satırı (inaktif) haline getirir ve kod içerisine açıklama eklemek için kullanılır. Tek tırnak (') işareti de aynı işlevi görür."},
+  {n:39, d:"easy", q:"Form_MouseDown ve Form_MouseMove olaylarında kullanılan 'Button' parametresi hangi fare tuşlarını temsil eder? DrawWidth ve PSet ne işe yarar?", ans:"Button = 1 farenin sol tuşunu, Button = 2 farenin sağ tuşunu ifade eder. DrawWidth çizgi kalınlığını belirler (değer arttıkça kalın çizer). PSet (X, Y) farenin bulunduğu (X, Y) koordinatına nokta koyarak çizim yapar."},
+  {n:40, d:"easy", q:"ListBox ve ComboBox nesnelerinde 'Index' mantığını açıklayınız. İlk elemanın index numarası kaçtır?", ans:"ListBox ve ComboBox içerisindeki elemanlar index numaralarına göre belirlenir. Index numaralandırması sıfırdan başlar; yani 0 indexe sahip eleman listenin 1. elemanıdır."},
+  {n:41, d:"easy", q:"SetFocus metodunu ve kullanım amacını tanımlayınız.", ans:"Form üzerindeki nesnelerden (örneğin TextBox metin kutularından) hangisine imlecin/odaklanmanın gideceğini belirler. Yeni kayıt eklerken veya hatalı giriş yapıldığında kullanıcıyı doğrudan ilgili kutuya yönlendirmek için kullanılır."},
+  {n:42, d:"easy", q:"Data1 çubuğunun (ileri/geri butonlarının) form üzerinde program çalışırken görünmemesini sağlamak için hangi ayar yapılır?", ans:"Properties penceresinden Data1 nesnesinin Visible özelliği False yapılır."},
+  {n:43, d:"hard", q:"Visual Basic 6.0 içerisinde harici bir programa ihtiyaç duymadan Visual Data Manager ile veritabanı ve tablo oluşturma adımlarını sırasıyla yazınız.", ans:"1) Add-Ins > Visual Data Manager açılır. 2) File > New > Microsoft Access > Version 7.0 MDB seçilip kaydedilir. 3) Database Window'da sağ tıklanıp New Table seçilir. 4) Table Name yazılır ve Add Field ile alanlar (ad, tip, boyut) eklenir. 5) Build the Table ile tablo oluşturulur (sonradan Design ile düzenlenebilir)."},
+  {n:44, d:"hard", q:"Temel veritabanı kayıt işlemleri olan AddNew, Edit/Update ve Delete komutlarının görevlerini ayrı ayrı tanımlayınız.", ans:"AddNew: Tabloya yeni ve boş bir kayıt satırı açar (değerler girilince Update ile kaydedilir). Edit ve Update: Mevcut kayıtta değişiklik yapmak için Edit ile düzenleme modu açılır, Update ile kalıcı olarak kaydedilir. Delete: Tabloda o an aktif olan kaydı veritabanından siler."},
+  {n:45, d:"hard", q:"Data nesnesindeki 'Validate' olayının ne zaman tetiklendiğini, amacını ve sahip olduğu iki parametreyi açıklayınız.", ans:"MoveNext, MoveLast, AddNew, Delete gibi işlemler gerçekleşmeden hemen önce tetiklenir. Kullanıcıdan onay alma, uyarı gösterme veya veri doğrulama için kullanılır. İki parametresi vardır: Save (değişen verinin kaydedilip kaydedilmeyeceğini belirler) ve Action (yapılmak üzere olan işlemin sayısal kodunu tutar: 1=MoveFirst, 2=MovePrevious, 3=MoveNext, 4=MoveLast, 5=AddNew, 6=Update, 7=Delete, 8=Find)."},
+  {n:46, d:"hard", q:"Common Dialog denetimini tanımlayınız ve 6 adet Action değerini/metodunu eşleştiriniz.", ans:"Windows tarafından sağlanan standart diyalog kutularını (Aç, Kaydet, Renk, Yardım, Yazdır, Font) kullanmayı sağlayan denetimdir. Action değerleri: 1/ShowOpen (Aç), 2/ShowSave (Kaydet), 3/ShowColor (Renk), 4/ShowFont (Font), 5/ShowPrint (Yazdır), 6/ShowHelp (Windows Yardım)."},
+  {n:47, d:"hard", q:"Visual Basic'te 'Boolean', 'Long', 'String' ve 'Variant' veri tiplerini ders notlarınızdaki detaylarla açıklayınız.", ans:"Boolean: 2 bayttır, sadece True/False alır (0 ise False, değilse True). Long: 4 baytlık işaretli tam sayıdır (ondalıklı çıkarsa en yakın tam sayıya yuvarlanır). String: Sayısal olmayan metinsel veri tipidir (sınırlandırılabilir: Dim d As String * sınır). Variant: Tip belirtilmezse varsayılan olarak kabul edilen, her değeri alabilen ve çalışma anında tipi değişebilen tiptir."},
+  {n:48, d:"hard", q:"Microsoft Data Bound Grid Control 5.0 ile Microsoft ADO Data Control 6.0 (OLEDB) bileşenlerinin görevlerini ve projeye nasıl eklendiklerini yazınız.", ans:"Araç kutusuna sağ tıklanıp Components... (Ctrl+T) > Controls sekmesinden işaretlenip Uygula/Kapat ile eklenir. Data Bound Grid Control 5.0 tabloyu Excel benzeri satır/sütun görünümünde gösterir. ADO Data Control 6.0 daha modern ve esnek bağlantı sağlar (ADODC Properties > Use Connection String > Build... ile ayarlanır)."},
+  {n:49, d:"hard", q:"Veritabanında kayıt arama yöntemlerinden Find metotları (FindFirst, FindNext, FindPrevious, FindLast) ile Seek metodu arasındaki temel fark nedir?", ans:"FindFirst ilk, FindNext bir sonraki, FindPrevious bir önceki, FindLast en son eşleşen kaydı arar ve Index (Dizin) zorunlu değildir. Seek ise Recordset üzerinde çok hızlı arama yapar ancak tabloda mutlaka açık/aktif bir Index tanımlanmış olmalıdır; yoksa hata verir."},
+  {n:50, d:"hard", q:"ScrollBar (Kaydırma Çubuğu) denetiminin Value, SmallChange, LargeChange özelliklerini ve sahip olduğu iki temel olayı (event) tanımlayınız.", ans:"Horizontal (yatay) ve Vertical (dikey) türleri vardır. Value: Min ile Max arasında temsil edilen değerdir. SmallChange: Uçlardaki oklarla yapılan artış/azalış miktarıdır. LargeChange: Çubuğun gövdesine tıklanarak yapılan değişim miktarıdır. Temel olayları Change ve Scroll'dur."}
+];
+
+const state = { answered: {}, ok: 0, err: 0 };
+
+function updateStats() {
+  const ansCount = Object.keys(state.answered).length;
+  document.getElementById('stat-answered').textContent = `Çözülen: ${ansCount}`;
+  document.getElementById('stat-ok').textContent = `Doğru: ${state.ok}`;
+  document.getElementById('stat-err').textContent = `Yanlış: ${state.err}`;
+}
+
+function renderAll() {
+  const tCont = document.getElementById('test-container');
+  const cCont = document.getElementById('classic-container');
+  tCont.innerHTML = '';
+  cCont.innerHTML = '';
+
+  const letters = ['A', 'B', 'C', 'D'];
+  testQuestions.forEach(item => {
+    const card = document.createElement('div');
+    card.className = 'card';
+    card.dataset.type = 'test';
+    card.dataset.diff = item.d;
+
+    const head = document.createElement('div');
+    head.className = 'card-head';
+    head.innerHTML = `<span class="q-num">Soru ${item.n}</span>
+      <div class="badges">
+        <span class="badge type">Test</span>
+        <span class="badge ${item.d}">${item.d === 'easy' ? 'Kolay' : 'Zor'}</span>
+      </div>`;
+    card.appendChild(head);
+
+    const qt = document.createElement('p');
+    qt.className = 'q-text';
+    qt.textContent = item.q;
+    card.appendChild(qt);
+
+    const optsDiv = document.createElement('div');
+    optsDiv.className = 'options';
+
+    const fb = document.createElement('div');
+    fb.className = 'feedback';
+
+    item.opts.forEach((optText, idx) => {
+      const btn = document.createElement('button');
+      btn.className = 'opt';
+      btn.textContent = `${letters[idx]}) ${optText}`;
+      btn.onclick = () => {
+        if (state.answered[item.n]) return;
+        state.answered[item.n] = true;
+        const allBtns = optsDiv.querySelectorAll('button');
+        allBtns.forEach(b => b.disabled = true);
+        if (idx === item.ans) {
+          btn.classList.add('correct');
+          fb.className = 'feedback show ok';
+          fb.textContent = `Doğru! ${item.exp}`;
+          state.ok++;
+        } else {
+          btn.classList.add('wrong');
+          allBtns[item.ans].classList.add('correct');
+          fb.className = 'feedback show err';
+          fb.textContent = `Yanlış. Doğru cevap ${letters[item.ans]} şıkkı. ${item.exp}`;
+          state.err++;
+        }
+        updateStats();
+      };
+      optsDiv.appendChild(btn);
+    });
+
+    card.appendChild(optsDiv);
+    card.appendChild(fb);
+    tCont.appendChild(card);
+  });
+
+  classicQuestions.forEach(item => {
+    const card = document.createElement('div');
+    card.className = 'card';
+    card.dataset.type = 'classic';
+    card.dataset.diff = item.d;
+
+    const head = document.createElement('div');
+    head.className = 'card-head';
+    head.innerHTML = `<span class="q-num">Soru ${item.n}</span>
+      <div class="badges">
+        <span class="badge type">Klasik</span>
+        <span class="badge ${item.d}">${item.d === 'easy' ? 'Kolay' : 'Zor'}</span>
+      </div>`;
+    card.appendChild(head);
+
+    const qt = document.createElement('p');
+    qt.className = 'q-text';
+    qt.textContent = item.q;
+    card.appendChild(qt);
+
+    const ta = document.createElement('textarea');
+    ta.className = 'classic-area';
+    ta.placeholder = 'Cevabınızı buraya yazabilirsiniz...';
+    card.appendChild(ta);
+
+    const showBtn = document.createElement('button');
+    showBtn.className = 'btn primary';
+    showBtn.textContent = 'Doğru Cevabı Göster / Gizle';
+
+    const ansBox = document.createElement('div');
+    ansBox.className = 'classic-ans';
+    ansBox.innerHTML = `<strong>Örnek Doğru Cevap:</strong> ${item.ans}`;
+
+    const checkDiv = document.createElement('div');
+    checkDiv.className = 'self-check';
+    const okBtn = document.createElement('button');
+    okBtn.className = 'btn';
+    okBtn.textContent = 'Doğru Bildim';
+    const errBtn = document.createElement('button');
+    errBtn.className = 'btn';
+    errBtn.textContent = 'Eksik / Yanlış';
+
+    okBtn.onclick = () => {
+      if (state.answered[item.n]) return;
+      state.answered[item.n] = true;
+      state.ok++;
+      okBtn.classList.add('active');
+      okBtn.disabled = true;
+      errBtn.disabled = true;
+      updateStats();
+    };
+    errBtn.onclick = () => {
+      if (state.answered[item.n]) return;
+      state.answered[item.n] = true;
+      state.err++;
+      errBtn.classList.add('active');
+      okBtn.disabled = true;
+      errBtn.disabled = true;
+      updateStats();
+    };
+    checkDiv.appendChild(okBtn);
+    checkDiv.appendChild(errBtn);
+    ansBox.appendChild(checkDiv);
+
+    showBtn.onclick = () => {
+      ansBox.classList.toggle('show');
+    };
+
+    card.appendChild(showBtn);
+    card.appendChild(ansBox);
+    cCont.appendChild(card);
+  });
+}
+
+function applyFilter(filter) {
+  document.querySelectorAll('.filters .btn[data-filter]').forEach(b => {
+    b.classList.toggle('active', b.dataset.filter === filter);
+  });
+  let testVis = 0, classicVis = 0;
+  document.querySelectorAll('.card').forEach(card => {
+    let show = true;
+    if (filter === 'test') show = card.dataset.type === 'test';
+    else if (filter === 'classic') show = card.dataset.type === 'classic';
+    else if (filter === 'easy') show = card.dataset.diff === 'easy';
+    else if (filter === 'hard') show = card.dataset.diff === 'hard';
+    card.style.display = show ? 'block' : 'none';
+    if (show && card.dataset.type === 'test') testVis++;
+    if (show && card.dataset.type === 'classic') classicVis++;
+  });
+  document.getElementById('title-test').style.display = testVis > 0 ? 'block' : 'none';
+  document.getElementById('title-classic').style.display = classicVis > 0 ? 'block' : 'none';
+}
+
+document.querySelectorAll('.filters .btn[data-filter]').forEach(btn => {
+  btn.addEventListener('click', () => applyFilter(btn.dataset.filter));
+});
+
+document.getElementById('reset-btn').addEventListener('click', () => {
+  state.answered = {};
+  state.ok = 0;
+  state.err = 0;
+  updateStats();
+  renderAll();
+  const active = document.querySelector('.filters .btn.active[data-filter]');
+  if (active) applyFilter(active.dataset.filter);
+});
+
+renderAll();
+</script>
+</body>
+</html>

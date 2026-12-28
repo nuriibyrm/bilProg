@@ -1,0 +1,133 @@
+{
+  "courses": [
+    {
+      "id": "donem-1",
+      "name": "1. Yarıyıl",
+      "description": "Bilgisayar temelleri ve donanım, programlamaya giriş ve ofis uygulamaları.",
+      "resources": [
+        {
+          "id": "ofis-programlari-notlari",
+          "title": "Ofis Programları Ders Notları",
+          "type": "note",
+          "url": "ders_notlari/1/Ofis%20Programlar%C4%B1%20Ders%20Notlar%C4%B1.pdf"
+        },
+        {
+          "id": "programlama-temelleri-notlari",
+          "title": "Programlama Temelleri Ders Notları",
+          "type": "note",
+          "url": "ders_notlari/1/Programlama%20Temelleri%20Ders%20Notlar%C4%B1.pdf"
+        },
+        {
+          "id": "temel-bilgisayar-donanimi",
+          "title": "Temel Bilgisayar Donanımı",
+          "type": "note",
+          "url": "ders_notlari/1/Temel%20Bilgisayar%20Donan%C4%B1m%C4%B1.pdf"
+        }
+      ]
+    },
+    {
+      "id": "donem-2",
+      "name": "2. Yarıyıl",
+      "description": "C ve Python programlama, internet teknolojileri, işletim sistemleri ve toplam kalite yönetimi.",
+      "resources": [
+        {
+          "id": "c-programlama-v2",
+          "title": "C Programlama",
+          "type": "note",
+          "url": "ders_notlari/2/c_programlama_v2.pdf"
+        },
+        {
+          "id": "internet-programciligina-giris",
+          "title": "İnternet Programcılığına Giriş",
+          "type": "note",
+          "url": "ders_notlari/2/internet_programciligina_giris_v2.pdf"
+        },
+        {
+          "id": "nesne-tabanli-programlama",
+          "title": "Nesne Tabanlı Programlama (Python Temelleri)",
+          "type": "note",
+          "url": "ders_notlari/2/nesne_tabanl%C4%B1_programlama.pdf"
+        },
+        {
+          "id": "python-final-ozet",
+          "title": "Python Final Çalışma Soruları ve Çözümleri",
+          "type": "note",
+          "url": "ders_notlari/2/python_final_%C3%B6zetv2.pdf"
+        },
+        {
+          "id": "toplam-kalite-yonetimi",
+          "title": "Toplam Kalite Yönetimi",
+          "type": "note",
+          "url": "ders_notlari/2/toplam_kalite_y%C3%B6netimi.pdf"
+        },
+        {
+          "id": "toplam-kalite-yonetimi-final-ozet",
+          "title": "Toplam Kalite Yönetimi ve ISO Standartları: Final Özeti",
+          "type": "note",
+          "url": "ders_notlari/2/Toplam_Kalite_Y%C3%B6netimi_Final_%C3%96zet.pdf"
+        },
+        {
+          "id": "yazilim-kurulum",
+          "title": "İşletim Sistemleri ve Yazılım Kurulumu",
+          "type": "note",
+          "url": "ders_notlari/2/yaz%C4%B1l%C4%B1m%20kurulum.pdf"
+        },
+        {
+          "id": "yazilim-kurulumu-final-ozet",
+          "title": "İşletim Sistemleri ve Yazılım Kurulumu: Final Çalışma Notları",
+          "type": "note",
+          "url": "ders_notlari/2/yaz%C4%B1l%C4%B1m_kurulumu_Final_%C3%96zet.pdf"
+        }
+      ]
+    },
+    {
+      "id": "donem-3",
+      "name": "3. Yarıyıl",
+      "description": "C Programlama II, Görsel Programlama, grafik ve animasyon ile Mesleki Yabancı Dil I içerikleri.",
+      "resources": [
+        {
+          "id": "c-programlama-2-notlari",
+          "title": "C Programlama II Ders Notları",
+          "type": "note",
+          "url": "ders_notlari/3/C_Programlama_II_Der_Notlari.pdf"
+        },
+        {
+          "id": "gorsel-programlama-notlari",
+          "title": "Görsel Programlama Ders Notları",
+          "type": "note",
+          "url": "ders_notlari/3/Gorsel_Programlama_Ders_Notlari.pdf"
+        },
+        {
+          "id": "c-programlama-2-test",
+          "title": "C Programlama II: 50 Soruluk İnteraktif Test",
+          "type": "test",
+          "url": "interaktif_testler/3/c_programlama_ii_i_nteraktif_test_uygulamas.html"
+        },
+        {
+          "id": "gorsel-programlama-test",
+          "title": "Görsel Programlama (Visual Basic 6.0): 50 Soruluk Çalışma Seti",
+          "type": "test",
+          "url": "interaktif_testler/3/Gorsel_Programlama_50_Soru_Interaktif.html"
+        },
+        {
+          "id": "mesleki-yabanci-dil-1-notlari",
+          "title": "Mesleki Yabancı Dil I",
+          "type": "note",
+          "url": "ders_notlari/3/Mesleki%20Yabanci%20Dil%20I.pdf"
+        },
+        {
+          "id": "mesleki-yabanci-dil-1-terimler",
+          "title": "Mesleki Yabancı Dil I: İnteraktif Terim Çalışması",
+          "type": "test",
+          "url": "interaktif_testler/3/Mesleki%20Yabanci%20Dil%20I%20-%20Interaktif%20Terimler.html"
+        },
+        {
+          "id": "grafik-ve-animasyon-kavramlar",
+          "title": "Grafik ve Animasyon: Kavramlar ve Sorular",
+          "type": "test",
+          "url": "interaktif_testler/3/Grafik%20ve%20Animasyon%20-%20Interaktif%20Kavramlar%20ve%20Sorular.html"
+        }
+      ]
+    }
+  ]
+}
